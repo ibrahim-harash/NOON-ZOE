@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --gold: #d4a338;
@@ -129,7 +128,6 @@
       100% { width: 100%; }
     }
 
-    /* Header & Main Navigation */
     header {
       position: sticky;
       top: 0;
@@ -201,15 +199,16 @@
       gap: 8px;
     }
 
+    /* شعار دائري مع مؤثر تأرجح في القائمة */
     .menu-logo-sway {
       width: 38px;
       height: 38px;
       min-width: 38px;
-      object-fit: contain;
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      background: var(--cream);
+      box-shadow: 0 2px 10px rgba(212, 163, 56, 0.25);
       animation: gentleSway 3.4s ease-in-out infinite;
       transform-origin: center center;
       cursor: pointer;
@@ -308,7 +307,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Home Overview Cards */
     .hero-card {
       background: linear-gradient(135deg, var(--surface-2), var(--surface));
       border: 1px solid var(--border);
@@ -322,14 +320,15 @@
       text-align: center;
     }
 
+    /* شعار دائري مع مؤثر تأرجح في الصفحة الرئيسية */
     .hero-logo-sway {
-      width: 96px;
-      height: 96px;
-      object-fit: contain;
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: var(--cream);
+      box-shadow: 0 4px 16px rgba(212, 163, 56, 0.28);
       margin-bottom: 10px;
       animation: gentleSway 3.4s ease-in-out infinite;
     }
@@ -427,7 +426,6 @@
       color: var(--text);
     }
 
-    /* Products View */
     .controls-bar {
       display: flex;
       flex-direction: column;
@@ -660,7 +658,6 @@
       }
     }
 
-    /* Smart AI Advisor Section */
     .ai-section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -764,7 +761,6 @@
       gap: 8px;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1304,7 +1300,6 @@
 
     const WHATSAPP_NUMBER = "963962564221";
 
-    // قسم الألبسة فقط: قسم رجالي وقسم نسواني
     const CATEGORIES = [
       "الكل",
       "قسم رجالي",
@@ -1401,12 +1396,29 @@
     document.getElementById("heroBrowseBtn").addEventListener("click", () => switchView("productsView"));
     document.getElementById("heroAiBtn").addEventListener("click", () => switchView("aiView"));
 
+    function applyUrlNavParams() {
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get("category");
+      const viewParam = params.get("view");
+      if (catParam && CATEGORIES.includes(catParam)) {
+        selectedCategory = catParam;
+        renderCategories();
+        renderProducts();
+      }
+      if (viewParam === "products" || catParam) {
+        switchView("productsView");
+        const splash = document.getElementById("splash");
+        if (splash) splash.classList.add("hide");
+      }
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       renderHomeCategories();
       renderCategories();
       renderProducts();
       renderQuickPrompts();
       resetWelcomeMessage();
+      applyUrlNavParams();
       setTimeout(() => {
         const splash = document.getElementById("splash");
         if (splash) splash.classList.add("hide");
@@ -1798,7 +1810,6 @@
       orderModal.classList.add("open");
     }
 
-    // Smart Assistant
     const aiChatBox = document.getElementById("aiChatBox");
     const aiInput = document.getElementById("aiInput");
     const quickPromptsBar = document.getElementById("quickPromptsBar");
