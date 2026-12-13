@@ -2,42 +2,50 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>NOON ZOE — أناقة، اختيارات مدروسة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --gold: #d4a338;
-      --gold-light: #f0c96b;
-      --gold-dark: #9e7319;
-      --bg: #0f0d0a;
-      --surface: #191510;
-      --surface-2: #241e16;
-      --cream: #f7efe0;
-      --text: #fbf6ec;
-      --muted: #b8ad99;
-      --border: rgba(212, 163, 56, 0.22);
+      --gold: #d4af37;
+      --gold-light: #f3d576;
+      --gold-dark: #9c7a1c;
+      --bg: #090909;
+      --surface: #141414;
+      --surface-2: #1e1e1e;
+      --pure-white: #ffffff;
+      --cream: #f8f6f0;
+      --text: #ffffff;
+      --muted: #c2bdb2;
+      --border: rgba(212, 175, 55, 0.28);
       --danger: #e05252;
-      --shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
     }
 
     [data-theme="light"] {
-      --bg: #fbf6ec;
-      --surface: #ffffff;
-      --surface-2: #f4ead7;
-      --cream: #f7efe0;
-      --text: #18140e;
-      --muted: #665c4b;
-      --border: rgba(158, 115, 25, 0.25);
-      --shadow: 0 8px 20px rgba(24, 20, 14, 0.08);
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --surface-2: #efefef;
+      --pure-white: #ffffff;
+      --cream: #ffffff;
+      --text: #0b0b0b;
+      --muted: #55524b;
+      --border: rgba(184, 144, 24, 0.32);
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      touch-action: pan-y;
+      overscroll-behavior-x: none;
     }
 
     body {
@@ -63,7 +71,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at top, #241c10 0%, #0d0b08 75%);
+      background: radial-gradient(circle at top, #1c1a15 0%, #070707 78%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -87,8 +95,8 @@
       object-fit: cover;
       display: block;
       border: 2px solid var(--gold);
-      background: var(--cream);
-      box-shadow: 0 4px 18px rgba(212, 163, 56, 0.3);
+      background: var(--pure-white);
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.32);
       animation: gentleSway 3.2s ease-in-out infinite;
     }
 
@@ -96,11 +104,12 @@
       font-size: 1.85rem;
       font-weight: 800;
       color: var(--gold-light);
+      letter-spacing: 0.5px;
     }
 
     .splash-sub {
       font-size: 1rem;
-      color: #e8dec8;
+      color: var(--pure-white);
       max-width: 390px;
       font-weight: 600;
     }
@@ -109,7 +118,7 @@
       width: 190px;
       height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       overflow: hidden;
       margin-top: 6px;
     }
@@ -162,7 +171,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--gold);
-      background: var(--cream);
+      background: var(--pure-white);
     }
 
     .brand-name {
@@ -205,8 +214,8 @@
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid var(--gold);
-      background: var(--cream);
-      box-shadow: 0 2px 10px rgba(212, 163, 56, 0.25);
+      background: var(--pure-white);
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.28);
       animation: gentleSway 3.4s ease-in-out infinite;
       transform-origin: center center;
       cursor: pointer;
@@ -239,9 +248,9 @@
 
     .menu-tab.active {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #161108;
+      color: #0b0b0b;
       border-color: transparent;
-      box-shadow: 0 4px 14px rgba(212, 163, 56, 0.25);
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
     }
 
     .btn {
@@ -266,23 +275,31 @@
 
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #161108;
+      color: #0b0b0b;
+      font-weight: 800;
     }
 
     .btn-outline {
-      background: transparent;
-      color: var(--text);
+      background: var(--pure-white);
+      color: #0b0b0b;
+      border: 1px solid var(--border);
+      font-weight: 800;
+    }
+
+    [data-theme="dark"] .btn-outline {
+      background: #141414;
+      color: #ffffff;
       border: 1px solid var(--border);
     }
 
     .btn-outline:hover {
-      background: var(--surface-2);
+      border-color: var(--gold);
     }
 
     .btn-danger {
-      background: rgba(224, 82, 82, 0.14);
+      background: rgba(224, 82, 82, 0.16);
       color: var(--danger);
-      border: 1px solid rgba(224, 82, 82, 0.35);
+      border: 1px solid rgba(224, 82, 82, 0.38);
     }
 
     .container {
@@ -306,7 +323,7 @@
     }
 
     .hero-card {
-      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 100%);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px 18px;
@@ -324,8 +341,8 @@
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--gold);
-      background: var(--cream);
-      box-shadow: 0 4px 16px rgba(212, 163, 56, 0.28);
+      background: var(--pure-white);
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.3);
       margin-bottom: 10px;
       animation: gentleSway 3.4s ease-in-out infinite;
     }
@@ -471,7 +488,7 @@
     .cat-pill.active,
     .cat-pill:hover {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #161108;
+      color: #0b0b0b;
       border-color: transparent;
     }
 
@@ -506,7 +523,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: #14110c;
+      background: #0b0b0b;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -520,7 +537,7 @@
     }
 
     [data-theme="light"] .product-img-box {
-      background: #f7f3eb;
+      background: #ffffff;
     }
 
     .product-img-box.is-loading::after {
@@ -535,7 +552,7 @@
       font-size: 0.7rem;
       font-weight: 700;
       color: var(--gold-light);
-      background: linear-gradient(90deg, rgba(36, 30, 22, 0.85) 25%, rgba(212, 163, 56, 0.16) 50%, rgba(36, 30, 22, 0.85) 75%);
+      background: linear-gradient(90deg, rgba(20, 20, 20, 0.9) 25%, rgba(212, 175, 55, 0.16) 50%, rgba(20, 20, 20, 0.9) 75%);
       background-size: 200% 100%;
       animation: tayfShimmer 1.25s infinite;
       pointer-events: none;
@@ -543,8 +560,8 @@
     }
 
     [data-theme="light"] .product-img-box.is-loading::after {
-      color: #6d4c05;
-      background: linear-gradient(90deg, #f4ead7 25%, #e8d8b7 50%, #f4ead7 75%);
+      color: #8c6912;
+      background: linear-gradient(90deg, #f5f5f5 25%, #e8e0c5 50%, #f5f5f5 75%);
       background-size: 200% 100%;
     }
 
@@ -569,7 +586,7 @@
       position: absolute;
       top: 6px;
       inset-inline-end: 6px;
-      background: rgba(15, 13, 10, 0.82);
+      background: rgba(10, 10, 10, 0.86);
       color: var(--gold-light);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -593,7 +610,7 @@
       font-size: 0.65rem;
       font-weight: 700;
       color: var(--gold);
-      background: rgba(212, 163, 56, 0.12);
+      background: rgba(212, 175, 55, 0.14);
       padding: 1px 6px;
       border-radius: 999px;
       align-self: flex-start;
@@ -703,7 +720,7 @@
 
     .msg-user {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #161108;
+      color: #0b0b0b;
       font-weight: 700;
       align-self: flex-end;
     }
@@ -761,7 +778,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.78);
       z-index: 500;
       display: none;
       align-items: center;
@@ -852,12 +869,12 @@
 
     .opt-btn.selected {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #161108;
+      color: #0b0b0b;
       border-color: transparent;
     }
 
     .mandatory-alert {
-      background: rgba(212, 163, 56, 0.14);
+      background: rgba(212, 175, 55, 0.14);
       border: 1px solid var(--gold);
       border-radius: 12px;
       padding: 12px;
@@ -934,7 +951,7 @@
 
     .thumb-item.active {
       border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(212, 163, 56, 0.25);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.28);
     }
 
     .thumb-item img {
@@ -990,9 +1007,9 @@
     }
 
     .social-ig {
-      background: linear-gradient(135deg, rgba(225, 48, 108, 0.18), rgba(247, 119, 55, 0.18));
-      color: #ff6b9d;
-      border: 1px solid rgba(225, 48, 108, 0.35);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
     }
 
     .zoomable-img-wrap {
@@ -1004,7 +1021,7 @@
       position: absolute;
       bottom: 8px;
       inset-inline-end: 8px;
-      background: rgba(15, 13, 10, 0.84);
+      background: rgba(10, 10, 10, 0.86);
       color: var(--gold-light);
       border: 1px solid var(--gold);
       border-radius: 999px;
@@ -1018,7 +1035,7 @@
     .lightbox-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(0, 0, 0, 0.94);
       z-index: 1200;
       display: none;
       flex-direction: column;
@@ -1213,7 +1230,7 @@
         <div class="settings-row">
           <div>
             <strong>المظهر الليلي / النهاري</strong>
-            <div style="font-size:0.8rem; color:var(--muted);">تغيير ألوان الخلفية</div>
+            <div style="font-size:0.8rem; color:var(--muted);">تبديل بين الأسود والأبيض الفخم</div>
           </div>
           <button class="btn btn-outline" id="modalThemeBtn">🌓</button>
         </div>
@@ -1266,11 +1283,11 @@
     <div class="lightbox-toolbar">
       <div class="lightbox-controls">
         <button type="button" class="btn btn-gold" id="zoomInBtn">🔍+ تكبير</button>
-        <button type="button" class="btn btn-outline" id="zoomOutBtn" style="background:rgba(25,21,16,0.85);">🔍- تصغير</button>
-        <button type="button" class="btn btn-outline" id="zoomResetBtn" style="background:rgba(25,21,16,0.85);">↺ حجم طبيعي</button>
+        <button type="button" class="btn btn-outline" id="zoomOutBtn">🔍- تصغير</button>
+        <button type="button" class="btn btn-outline" id="zoomResetBtn">↺ حجم طبيعي</button>
       </div>
       <div class="lightbox-controls">
-        <button type="button" class="btn btn-danger" id="closeZoomLightbox" style="background:rgba(25,21,16,0.9);">✕ إغلاق</button>
+        <button type="button" class="btn btn-danger" id="closeZoomLightbox">✕ إغلاق</button>
       </div>
     </div>
     <div class="lightbox-stage" id="lightboxStage">
@@ -1307,6 +1324,18 @@
       "قسم رجالي": "👔",
       "قسم نسواني": "👗"
     };
+
+    // منع تكبير الصفحة بالإيماءات (Pinch / Double-tap zoom)
+    document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+    let lastTouchEnd = 0;
+    document.addEventListener("touchend", (e) => {
+      if (e.target.closest("#imageZoomLightbox")) return;
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
 
     function getProductImages(product) {
       if (Array.isArray(product.images) && product.images.length) {
@@ -1358,22 +1387,42 @@
     let allProducts = readCachedProducts();
     let selectedCategory = "الكل";
     let searchQuery = "";
+    let currentView = "homeView";
+    let isHandlingPopState = false;
 
-    function formatPrice(val) {
-      const num = Number(val) || 0;
-      const formatted = num % 1 === 0
-        ? num.toLocaleString("en-US")
-        : num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      return `$${formatted}`;
+    const orderModal = document.getElementById("orderModal");
+    const modalProductTitle = document.getElementById("modalProductTitle");
+    const modalProductBody = document.getElementById("modalProductBody");
+    const settingsModal = document.getElementById("settingsModal");
+    const socialModal = document.getElementById("socialModal");
+    const imageZoomLightbox = document.getElementById("imageZoomLightbox");
+    const zoomLightboxImg = document.getElementById("zoomLightboxImg");
+    const lightboxStage = document.getElementById("lightboxStage");
+
+    function getTopOpenOverlay() {
+      if (imageZoomLightbox.classList.contains("open")) return "lightbox";
+      if (orderModal.classList.contains("open")) return "orderModal";
+      if (settingsModal.classList.contains("open")) return "settingsModal";
+      if (socialModal.classList.contains("open")) return "socialModal";
+      return null;
     }
 
-    function normalizeDigits(str) {
-      const arabicMap = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
-      const persianMap = { "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4", "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9" };
-      return String(str).replace(/[٠-٩۰-۹]/g, ch => arabicMap[ch] || persianMap[ch] || ch);
+    function closeOverlayWithoutHistory(overlayName) {
+      if (overlayName === "lightbox") imageZoomLightbox.classList.remove("open");
+      if (overlayName === "orderModal") orderModal.classList.remove("open");
+      if (overlayName === "settingsModal") settingsModal.classList.remove("open");
+      if (overlayName === "socialModal") socialModal.classList.remove("open");
     }
 
-    function switchView(viewId) {
+    function pushNavState(payload) {
+      if (isHandlingPopState) return;
+      try {
+        history.pushState(payload, "", window.location.href);
+      } catch (_) {}
+    }
+
+    function applyViewState(viewId) {
+      currentView = viewId;
       document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
       document.querySelectorAll(".menu-tab").forEach(tab => tab.classList.remove("active"));
 
@@ -1384,14 +1433,41 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.querySelectorAll(".menu-tab").forEach(tab => {
-      tab.addEventListener("click", () => switchView(tab.dataset.view));
+    function switchView(viewId, recordHistory = true) {
+      const changed = currentView !== viewId;
+      applyViewState(viewId);
+      if (recordHistory && changed && !isHandlingPopState) {
+        pushNavState({ kind: "view", view: viewId });
+      }
+    }
+
+    // إدارة زر الرجوع في الجوال خطوة بخطوة دون الخروج الفوري من الموقع
+    window.addEventListener("popstate", (event) => {
+      isHandlingPopState = true;
+      const topOverlay = getTopOpenOverlay();
+      if (topOverlay) {
+        closeOverlayWithoutHistory(topOverlay);
+        isHandlingPopState = false;
+        return;
+      }
+
+      const state = event.state;
+      if (state && state.kind === "view" && state.view) {
+        applyViewState(state.view);
+      } else if (currentView !== "homeView") {
+        applyViewState("homeView");
+      }
+      isHandlingPopState = false;
     });
 
-    document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("homeView"));
-    document.getElementById("menuLogoBtn").addEventListener("click", () => switchView("homeView"));
-    document.getElementById("heroBrowseBtn").addEventListener("click", () => switchView("productsView"));
-    document.getElementById("heroAiBtn").addEventListener("click", () => switchView("aiView"));
+    document.querySelectorAll(".menu-tab").forEach(tab => {
+      tab.addEventListener("click", () => switchView(tab.dataset.view, true));
+    });
+
+    document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("homeView", true));
+    document.getElementById("menuLogoBtn").addEventListener("click", () => switchView("homeView", true));
+    document.getElementById("heroBrowseBtn").addEventListener("click", () => switchView("productsView", true));
+    document.getElementById("heroAiBtn").addEventListener("click", () => switchView("aiView", true));
 
     function applyUrlNavParams() {
       const params = new URLSearchParams(window.location.search);
@@ -1403,9 +1479,17 @@
         renderProducts();
       }
       if (viewParam === "products" || catParam) {
-        switchView("productsView");
+        applyViewState("productsView");
+        try {
+          history.replaceState({ kind: "view", view: "homeView" }, "", window.location.href);
+          history.pushState({ kind: "view", view: "productsView" }, "", window.location.href);
+        } catch (_) {}
         const splash = document.getElementById("splash");
         if (splash) splash.classList.add("hide");
+      } else {
+        try {
+          history.replaceState({ kind: "view", view: "homeView" }, "", window.location.href);
+        } catch (_) {}
       }
     }
 
@@ -1422,6 +1506,20 @@
       }, 1500);
     });
 
+    function formatPrice(val) {
+      const num = Number(val) || 0;
+      const formatted = num % 1 === 0
+        ? num.toLocaleString("en-US")
+        : num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return `$${formatted}`;
+    }
+
+    function normalizeDigits(str) {
+      const arabicMap = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
+      const persianMap = { "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4", "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9" };
+      return String(str).replace(/[٠-٩۰-۹]/g, ch => arabicMap[ch] || persianMap[ch] || ch);
+    }
+
     const savedTheme = localStorage.getItem("noon_zoe_theme") || "dark";
     document.documentElement.setAttribute("data-theme", savedTheme);
 
@@ -1432,18 +1530,37 @@
       localStorage.setItem("noon_zoe_theme", next);
     });
 
-    const settingsModal = document.getElementById("settingsModal");
-    document.getElementById("openSettingsBtn").addEventListener("click", () => settingsModal.classList.add("open"));
-    document.getElementById("closeSettingsModal").addEventListener("click", () => settingsModal.classList.remove("open"));
+    function openModalWithHistory(modalEl, name) {
+      if (!modalEl.classList.contains("open")) {
+        modalEl.classList.add("open");
+        pushNavState({ kind: "overlay", overlay: name });
+      }
+    }
+
+    function closeModalWithHistory(modalEl, name) {
+      if (modalEl.classList.contains("open")) {
+        modalEl.classList.remove("open");
+        if (history.state && history.state.kind === "overlay" && history.state.overlay === name) {
+          history.back();
+        }
+      }
+    }
+
+    document.getElementById("openSettingsBtn").addEventListener("click", () => openModalWithHistory(settingsModal, "settingsModal"));
+    document.getElementById("closeSettingsModal").addEventListener("click", () => closeModalWithHistory(settingsModal, "settingsModal"));
     settingsModal.addEventListener("click", (e) => {
-      if (e.target === settingsModal) settingsModal.classList.remove("open");
+      if (e.target === settingsModal) closeModalWithHistory(settingsModal, "settingsModal");
     });
 
-    const socialModal = document.getElementById("socialModal");
-    document.getElementById("openSocialBtn").addEventListener("click", () => socialModal.classList.add("open"));
-    document.getElementById("closeSocialModal").addEventListener("click", () => socialModal.classList.remove("open"));
+    document.getElementById("openSocialBtn").addEventListener("click", () => openModalWithHistory(socialModal, "socialModal"));
+    document.getElementById("closeSocialModal").addEventListener("click", () => closeModalWithHistory(socialModal, "socialModal"));
     socialModal.addEventListener("click", (e) => {
-      if (e.target === socialModal) socialModal.classList.remove("open");
+      if (e.target === socialModal) closeModalWithHistory(socialModal, "socialModal");
+    });
+
+    document.getElementById("closeOrderModal").addEventListener("click", () => closeModalWithHistory(orderModal, "orderModal"));
+    orderModal.addEventListener("click", (e) => {
+      if (e.target === orderModal) closeModalWithHistory(orderModal, "orderModal");
     });
 
     document.getElementById("shareSiteBtn").addEventListener("click", async () => {
@@ -1474,7 +1591,7 @@
           selectedCategory = cat;
           renderCategories();
           renderProducts();
-          switchView("productsView");
+          switchView("productsView", true);
         });
         homeCatsGrid.appendChild(card);
       });
@@ -1575,18 +1692,6 @@
       });
     }
 
-    const orderModal = document.getElementById("orderModal");
-    const modalProductTitle = document.getElementById("modalProductTitle");
-    const modalProductBody = document.getElementById("modalProductBody");
-
-    document.getElementById("closeOrderModal").addEventListener("click", () => orderModal.classList.remove("open"));
-    orderModal.addEventListener("click", (e) => {
-      if (e.target === orderModal) orderModal.classList.remove("open");
-    });
-
-    const imageZoomLightbox = document.getElementById("imageZoomLightbox");
-    const zoomLightboxImg = document.getElementById("zoomLightboxImg");
-    const lightboxStage = document.getElementById("lightboxStage");
     let currentZoomScale = 1;
 
     function applyZoomScale(scale) {
@@ -1604,16 +1709,16 @@
       zoomLightboxImg.src = imgSrc || "noon.jpg";
       zoomLightboxImg.alt = altText;
       applyZoomScale(1);
-      imageZoomLightbox.classList.add("open");
+      openModalWithHistory(imageZoomLightbox, "lightbox");
     }
 
     document.getElementById("zoomInBtn").addEventListener("click", () => applyZoomScale(currentZoomScale + 0.5));
     document.getElementById("zoomOutBtn").addEventListener("click", () => applyZoomScale(currentZoomScale - 0.5));
     document.getElementById("zoomResetBtn").addEventListener("click", () => applyZoomScale(1));
-    document.getElementById("closeZoomLightbox").addEventListener("click", () => imageZoomLightbox.classList.remove("open"));
+    document.getElementById("closeZoomLightbox").addEventListener("click", () => closeModalWithHistory(imageZoomLightbox, "lightbox"));
     zoomLightboxImg.addEventListener("click", () => applyZoomScale(currentZoomScale > 1 ? 1 : 2));
     lightboxStage.addEventListener("click", (e) => {
-      if (e.target === lightboxStage) imageZoomLightbox.classList.remove("open");
+      if (e.target === lightboxStage) closeModalWithHistory(imageZoomLightbox, "lightbox");
     });
 
     function buildGalleryHtml(imgs, mainBoxId, thumbsId, productName) {
@@ -1699,13 +1804,13 @@
       bindGalleryEvents(modalProductBody, imgs, "detailsGalleryBox", "detailsThumbs", product.name);
 
       document.getElementById("detailsOrderNowBtn").addEventListener("click", () => {
-        openOrderModal(product);
+        renderOrderFormInModal(product);
       });
 
-      orderModal.classList.add("open");
+      openModalWithHistory(orderModal, "orderModal");
     }
 
-    function openOrderModal(product) {
+    function renderOrderFormInModal(product) {
       modalProductTitle.textContent = product.name;
       const colors = (product.colors && product.colors.length) ? product.colors : ["افتراضي"];
       const sizes = product.sizes || [];
@@ -1803,8 +1908,11 @@
         const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
         window.open(url, "_blank");
       });
+    }
 
-      orderModal.classList.add("open");
+    function openOrderModal(product) {
+      renderOrderFormInModal(product);
+      openModalWithHistory(orderModal, "orderModal");
     }
 
     const aiChatBox = document.getElementById("aiChatBox");
