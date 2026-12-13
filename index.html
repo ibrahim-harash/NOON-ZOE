@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -9,31 +9,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
+      --gold: #c59b27;
+      --gold-light: #e5be52;
+      --gold-dark: #967212;
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --surface-2: #f3f1ec;
+      --pure-white: #ffffff;
+      --cream: #fcfaf5;
+      --text: #141414;
+      --muted: #635f57;
+      --border: rgba(197, 155, 39, 0.28);
+      --danger: #d64545;
+      --shadow: 0 8px 22px rgba(20, 20, 20, 0.06);
+    }
+
+    [data-theme="dark"] {
       --gold: #d4af37;
       --gold-light: #f3d576;
       --gold-dark: #9c7a1c;
-      --bg: #090909;
-      --surface: #141414;
-      --surface-2: #1e1e1e;
+      --bg: #121212;
+      --surface: #1b1b1b;
+      --surface-2: #252525;
       --pure-white: #ffffff;
       --cream: #f8f6f0;
       --text: #ffffff;
       --muted: #c2bdb2;
       --border: rgba(212, 175, 55, 0.28);
       --danger: #e05252;
-      --shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-    }
-
-    [data-theme="light"] {
-      --bg: #ffffff;
-      --surface: #f7f7f7;
-      --surface-2: #efefef;
-      --pure-white: #ffffff;
-      --cream: #ffffff;
-      --text: #0b0b0b;
-      --muted: #55524b;
-      --border: rgba(184, 144, 24, 0.32);
-      --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      --shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -66,12 +70,12 @@
       }
     }
 
-    /* Splash Screen مع شعار دائري متأرجح */
+    /* Splash Screen مشرق وأنيق */
     #splash {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at top, #1c1a15 0%, #070707 78%);
+      background: radial-gradient(circle at top, #fffdf8 0%, #f5f0e3 75%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -96,20 +100,20 @@
       display: block;
       border: 2px solid var(--gold);
       background: var(--pure-white);
-      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.32);
+      box-shadow: 0 6px 20px rgba(197, 155, 39, 0.22);
       animation: gentleSway 3.2s ease-in-out infinite;
     }
 
     .splash-title {
       font-size: 1.85rem;
       font-weight: 800;
-      color: var(--gold-light);
+      color: var(--gold-dark);
       letter-spacing: 0.5px;
     }
 
     .splash-sub {
       font-size: 1rem;
-      color: var(--pure-white);
+      color: #262420;
       max-width: 390px;
       font-weight: 600;
     }
@@ -118,7 +122,7 @@
       width: 190px;
       height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(197, 155, 39, 0.18);
       overflow: hidden;
       margin-top: 6px;
     }
@@ -140,9 +144,13 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.95);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(10px);
+    }
+
+    [data-theme="dark"] header {
+      background: rgba(27, 27, 27, 0.95);
     }
 
     .nav-container {
@@ -177,8 +185,12 @@
     .brand-name {
       font-size: 1.15rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--gold-dark);
       line-height: 1.1;
+    }
+
+    [data-theme="dark"] .brand-name {
+      color: var(--gold);
     }
 
     .brand-tag {
@@ -215,7 +227,7 @@
       object-fit: cover;
       border: 1.5px solid var(--gold);
       background: var(--pure-white);
-      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.28);
+      box-shadow: 0 2px 10px rgba(197, 155, 39, 0.22);
       animation: gentleSway 3.4s ease-in-out infinite;
       transform-origin: center center;
       cursor: pointer;
@@ -231,7 +243,7 @@
     .menu-tab {
       font-family: 'Cairo', sans-serif;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--pure-white);
       color: var(--text);
       padding: 7px 6px;
       border-radius: 11px;
@@ -246,11 +258,15 @@
       min-width: 0;
     }
 
+    [data-theme="dark"] .menu-tab {
+      background: var(--surface);
+    }
+
     .menu-tab.active {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #0b0b0b;
+      color: #141414;
       border-color: transparent;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
+      box-shadow: 0 4px 12px rgba(197, 155, 39, 0.24);
     }
 
     .btn {
@@ -275,31 +291,35 @@
 
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #0b0b0b;
+      color: #141414;
       font-weight: 800;
     }
 
     .btn-outline {
       background: var(--pure-white);
-      color: #0b0b0b;
+      color: var(--text);
       border: 1px solid var(--border);
       font-weight: 800;
     }
 
     [data-theme="dark"] .btn-outline {
-      background: #141414;
+      background: #1b1b1b;
       color: #ffffff;
-      border: 1px solid var(--border);
     }
 
     .btn-outline:hover {
       border-color: var(--gold);
+      background: var(--cream);
+    }
+
+    [data-theme="dark"] .btn-outline:hover {
+      background: #252525;
     }
 
     .btn-danger {
-      background: rgba(224, 82, 82, 0.16);
+      background: rgba(214, 69, 69, 0.12);
       color: var(--danger);
-      border: 1px solid rgba(224, 82, 82, 0.38);
+      border: 1px solid rgba(214, 69, 69, 0.35);
     }
 
     .container {
@@ -323,7 +343,7 @@
     }
 
     .hero-card {
-      background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 100%);
+      background: linear-gradient(160deg, #ffffff 0%, #faf6eb 100%);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px 18px;
@@ -335,6 +355,10 @@
       text-align: center;
     }
 
+    [data-theme="dark"] .hero-card {
+      background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 100%);
+    }
+
     .hero-logo-sway {
       width: 106px;
       height: 106px;
@@ -342,7 +366,7 @@
       object-fit: cover;
       border: 2px solid var(--gold);
       background: var(--pure-white);
-      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.3);
+      box-shadow: 0 4px 16px rgba(197, 155, 39, 0.24);
       margin-bottom: 10px;
       animation: gentleSway 3.4s ease-in-out infinite;
     }
@@ -350,8 +374,12 @@
     .hero-card h1 {
       font-size: 1.42rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--gold-dark);
       margin-bottom: 8px;
+    }
+
+    [data-theme="dark"] .hero-card h1 {
+      color: var(--gold);
     }
 
     .hero-card p {
@@ -379,11 +407,15 @@
     .info-box h3 {
       font-size: 0.98rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--gold-dark);
       margin-bottom: 5px;
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    [data-theme="dark"] .info-box h3 {
+      color: var(--gold);
     }
 
     .info-box p {
@@ -394,8 +426,12 @@
     .section-heading {
       font-size: 1.08rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--gold-dark);
       margin: 16px 0 10px;
+    }
+
+    [data-theme="dark"] .section-heading {
+      color: var(--gold);
     }
 
     .home-cats-grid {
@@ -426,6 +462,11 @@
     .home-cat-card:hover {
       transform: translateY(-2px);
       border-color: var(--gold);
+      background: var(--cream);
+    }
+
+    [data-theme="dark"] .home-cat-card:hover {
+      background: var(--surface-2);
     }
 
     .home-cat-icon {
@@ -461,6 +502,11 @@
 
     .search-box:focus {
       border-color: var(--gold);
+      background: var(--pure-white);
+    }
+
+    [data-theme="dark"] .search-box:focus {
+      background: var(--surface-2);
     }
 
     .categories-list {
@@ -488,7 +534,7 @@
     .cat-pill.active,
     .cat-pill:hover {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #0b0b0b;
+      color: #141414;
       border-color: transparent;
     }
 
@@ -523,7 +569,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: #0b0b0b;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -536,8 +582,8 @@
       transform: scale(1.04);
     }
 
-    [data-theme="light"] .product-img-box {
-      background: #ffffff;
+    [data-theme="dark"] .product-img-box {
+      background: #141414;
     }
 
     .product-img-box.is-loading::after {
@@ -551,17 +597,17 @@
       padding: 6px;
       font-size: 0.7rem;
       font-weight: 700;
-      color: var(--gold-light);
-      background: linear-gradient(90deg, rgba(20, 20, 20, 0.9) 25%, rgba(212, 175, 55, 0.16) 50%, rgba(20, 20, 20, 0.9) 75%);
+      color: var(--gold-dark);
+      background: linear-gradient(90deg, #faf8f3 25%, #efe5c8 50%, #faf8f3 75%);
       background-size: 200% 100%;
       animation: tayfShimmer 1.25s infinite;
       pointer-events: none;
       z-index: 2;
     }
 
-    [data-theme="light"] .product-img-box.is-loading::after {
-      color: #8c6912;
-      background: linear-gradient(90deg, #f5f5f5 25%, #e8e0c5 50%, #f5f5f5 75%);
+    [data-theme="dark"] .product-img-box.is-loading::after {
+      color: var(--gold-light);
+      background: linear-gradient(90deg, rgba(27, 27, 27, 0.9) 25%, rgba(212, 175, 55, 0.16) 50%, rgba(27, 27, 27, 0.9) 75%);
       background-size: 200% 100%;
     }
 
@@ -586,8 +632,8 @@
       position: absolute;
       top: 6px;
       inset-inline-end: 6px;
-      background: rgba(10, 10, 10, 0.86);
-      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--gold-dark);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 1px 7px;
@@ -595,6 +641,11 @@
       font-weight: 800;
       z-index: 3;
       pointer-events: none;
+    }
+
+    [data-theme="dark"] .multi-img-badge {
+      background: rgba(18, 18, 18, 0.88);
+      color: var(--gold-light);
     }
 
     .product-body {
@@ -609,8 +660,8 @@
     .product-cat {
       font-size: 0.65rem;
       font-weight: 700;
-      color: var(--gold);
-      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-dark);
+      background: rgba(197, 155, 39, 0.14);
       padding: 1px 6px;
       border-radius: 999px;
       align-self: flex-start;
@@ -618,6 +669,10 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    [data-theme="dark"] .product-cat {
+      color: var(--gold);
     }
 
     .product-title {
@@ -633,8 +688,12 @@
     .product-price {
       font-size: 0.86rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--gold-dark);
       margin-top: auto;
+    }
+
+    [data-theme="dark"] .product-price {
+      color: var(--gold);
     }
 
     .product-actions {
@@ -686,8 +745,12 @@
 
     .ai-header h2 {
       font-size: 1.2rem;
-      color: var(--gold);
+      color: var(--gold-dark);
       font-weight: 800;
+    }
+
+    [data-theme="dark"] .ai-header h2 {
+      color: var(--gold);
     }
 
     .ai-chat-box {
@@ -720,7 +783,7 @@
 
     .msg-user {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #0b0b0b;
+      color: #141414;
       font-weight: 700;
       align-self: flex-end;
     }
@@ -778,7 +841,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.55);
       z-index: 500;
       display: none;
       align-items: center;
@@ -814,8 +877,12 @@
 
     .modal-top h3 {
       font-size: 1.1rem;
-      color: var(--gold);
+      color: var(--gold-dark);
       font-weight: 800;
+    }
+
+    [data-theme="dark"] .modal-top h3 {
+      color: var(--gold);
     }
 
     .close-btn {
@@ -869,12 +936,12 @@
 
     .opt-btn.selected {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #0b0b0b;
+      color: #141414;
       border-color: transparent;
     }
 
     .mandatory-alert {
-      background: rgba(212, 175, 55, 0.14);
+      background: rgba(197, 155, 39, 0.12);
       border: 1px solid var(--gold);
       border-radius: 12px;
       padding: 12px;
@@ -883,9 +950,13 @@
     }
 
     .mandatory-alert strong {
-      color: var(--gold);
+      color: var(--gold-dark);
       display: block;
       margin-bottom: 4px;
+    }
+
+    [data-theme="dark"] .mandatory-alert strong {
+      color: var(--gold);
     }
 
     .settings-box {
@@ -951,7 +1022,7 @@
 
     .thumb-item.active {
       border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.28);
+      box-shadow: 0 0 0 2px rgba(197, 155, 39, 0.25);
     }
 
     .thumb-item img {
@@ -1007,9 +1078,13 @@
     }
 
     .social-ig {
-      background: rgba(212, 175, 55, 0.14);
-      color: var(--gold-light);
+      background: rgba(197, 155, 39, 0.14);
+      color: var(--gold-dark);
       border: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] .social-ig {
+      color: var(--gold-light);
     }
 
     .zoomable-img-wrap {
@@ -1021,8 +1096,8 @@
       position: absolute;
       bottom: 8px;
       inset-inline-end: 8px;
-      background: rgba(10, 10, 10, 0.86);
-      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--gold-dark);
       border: 1px solid var(--gold);
       border-radius: 999px;
       padding: 3px 10px;
@@ -1032,10 +1107,15 @@
       z-index: 4;
     }
 
+    [data-theme="dark"] .zoom-hint-badge {
+      background: rgba(18, 18, 18, 0.88);
+      color: var(--gold-light);
+    }
+
     .lightbox-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.94);
+      background: rgba(0, 0, 0, 0.92);
       z-index: 1200;
       display: none;
       flex-direction: column;
@@ -1229,8 +1309,8 @@
       <div class="settings-box">
         <div class="settings-row">
           <div>
-            <strong>المظهر الليلي / النهاري</strong>
-            <div style="font-size:0.8rem; color:var(--muted);">تبديل بين الأسود والأبيض الفخم</div>
+            <strong>المظهر الفاتح / الداكن</strong>
+            <div style="font-size:0.8rem; color:var(--muted);">تبديل بين الأبيض المشرق والأسود الذهبي</div>
           </div>
           <button class="btn btn-outline" id="modalThemeBtn">🌓</button>
         </div>
@@ -1325,7 +1405,6 @@
       "قسم نسواني": "👗"
     };
 
-    // منع تكبير الصفحة بالإيماءات (Pinch / Double-tap zoom)
     document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
     let lastTouchEnd = 0;
     document.addEventListener("touchend", (e) => {
@@ -1441,7 +1520,6 @@
       }
     }
 
-    // إدارة زر الرجوع في الجوال خطوة بخطوة دون الخروج الفوري من الموقع
     window.addEventListener("popstate", (event) => {
       isHandlingPopState = true;
       const topOverlay = getTopOpenOverlay();
@@ -1520,7 +1598,7 @@
       return String(str).replace(/[٠-٩۰-۹]/g, ch => arabicMap[ch] || persianMap[ch] || ch);
     }
 
-    const savedTheme = localStorage.getItem("noon_zoe_theme") || "dark";
+    const savedTheme = localStorage.getItem("noon_zoe_theme") || "light";
     document.documentElement.setAttribute("data-theme", savedTheme);
 
     document.getElementById("modalThemeBtn").addEventListener("click", () => {
@@ -1784,10 +1862,10 @@
 
       modalProductBody.innerHTML = `
         ${buildGalleryHtml(imgs, "detailsGalleryBox", "detailsThumbs", product.name)}
-        <div style="font-size:1.08rem; font-weight:800; color:var(--gold); margin-bottom:10px;">السعر: ${formatPrice(product.price)}</div>
+        <div style="font-size:1.08rem; font-weight:800; color:var(--gold-dark); margin-bottom:10px;">السعر: ${formatPrice(product.price)}</div>
 
         <div class="detail-box">
-          <strong style="color:var(--gold); display:block; margin-bottom:4px;">التفاصيل والخامة:</strong>
+          <strong style="color:var(--gold-dark); display:block; margin-bottom:4px;">التفاصيل والخامة:</strong>
           ${detailsText}
         </div>
 
@@ -1821,7 +1899,7 @@
       modalProductBody.innerHTML = `
         ${buildGalleryHtml(imgs, "orderGalleryBox", "orderThumbs", product.name)}
         <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">${product.description || ""}</p>
-        <div style="font-size:1.05rem; font-weight:800; color:var(--gold); margin-bottom:12px;">السعر: ${formatPrice(product.price)}</div>
+        <div style="font-size:1.05rem; font-weight:800; color:var(--gold-dark); margin-bottom:12px;">السعر: ${formatPrice(product.price)}</div>
 
         <div class="form-group">
           <label>اختر اللون المطلوب (إجباري) *</label>
