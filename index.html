@@ -70,7 +70,6 @@
       }
     }
 
-    /* Splash Screen بنفس لون وخلفية الرئيسية تماماً */
     #splash {
       position: fixed;
       inset: 0;
@@ -93,8 +92,8 @@
     }
 
     .splash-logo-frameless {
-      width: 144px;
-      height: 144px;
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
       object-fit: cover;
       display: block;
@@ -162,15 +161,15 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       color: var(--text);
       cursor: pointer;
     }
 
     .brand-logo {
-      width: 46px;
-      height: 46px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       object-fit: cover;
       border: none;
@@ -193,7 +192,29 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .currency-toggle-btn {
+      font-family: 'Cairo', sans-serif;
+      border: 1px solid var(--gold);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.18s ease;
+    }
+
+    [data-theme="light"] .currency-toggle-btn {
+      color: var(--gold-dark);
+      background: rgba(197, 155, 39, 0.14);
     }
 
     .main-menu {
@@ -211,9 +232,9 @@
     }
 
     .menu-logo-sway {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
       border-radius: 50%;
       object-fit: cover;
       border: none;
@@ -338,8 +359,8 @@
     }
 
     .hero-logo-sway {
-      width: 124px;
-      height: 124px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       object-fit: cover;
       border: none;
@@ -448,7 +469,14 @@
       margin-bottom: 14px;
     }
 
+    .search-row-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
     .search-box {
+      flex: 1;
       width: 100%;
       padding: 10px 14px;
       border-radius: 11px;
@@ -902,12 +930,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--border);
     }
 
     .settings-row:last-child {
       border-bottom: none;
+    }
+
+    .rate-input-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
     }
 
     .detail-box {
@@ -1117,6 +1152,9 @@
       </div>
 
       <div class="nav-actions">
+        <button type="button" class="currency-toggle-btn" id="headerCurrencyBtn" title="تبديل العملة بين الدولار والليرة السورية">
+          💱 <span id="currencyBadgeText">USD ($)</span>
+        </button>
         <button class="btn btn-outline" id="openSocialBtn" title="إنستغرام">📸 إنستغرام</button>
         <button class="btn btn-outline" id="openSettingsBtn" title="الإعدادات">⚙️ الإعدادات</button>
       </div>
@@ -1180,7 +1218,12 @@
     <!-- 2. PRODUCTS VIEW -->
     <section id="productsView" class="view-section">
       <div class="controls-bar">
-        <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن قطعة ملابس، لون، مقاس، أو خامة..." />
+        <div class="search-row-wrap">
+          <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن قطعة ملابس، لون، مقاس، أو خامة..." />
+          <button type="button" class="currency-toggle-btn" id="productsCurrencyBtn" title="تبديل العملة">
+            <span id="productsCurrencyText">$ / ل.س</span>
+          </button>
+        </div>
         <div class="categories-list" id="categoriesBar"></div>
       </div>
 
@@ -1228,6 +1271,24 @@
       </div>
 
       <div class="settings-box">
+        <div class="settings-row">
+          <div>
+            <strong>عملة عرض الأسعار</strong>
+            <div style="font-size:0.8rem; color:var(--muted);" id="currentCurrencyDesc">الحالية: دولار أمريكي ($)</div>
+          </div>
+          <button type="button" class="btn btn-gold" id="settingsCurrencyBtn">تبديل إلى ل.س</button>
+        </div>
+
+        <div style="padding: 9px 0; border-bottom: 1px solid var(--border);">
+          <strong style="display:block; font-size:0.88rem;">سعر صرف الدولار مقابل الليرة السورية (تحديث فوري)</strong>
+          <div style="font-size:0.78rem; color:var(--muted);">يتحدث سعر كل المنتجات والبطاقات والطلبات لحظياً بمجرد التغيير</div>
+          <div class="rate-input-row">
+            <input type="number" step="0.01" min="1" id="usdToSypInput" class="form-control" style="max-width:150px;" />
+            <button type="button" class="btn btn-gold" id="saveRateBtn">تطبيق فوراً</button>
+            <button type="button" class="btn btn-outline" id="resetRateBtn">افتراضي (156)</button>
+          </div>
+        </div>
+
         <div class="settings-row">
           <div>
             <strong>المظهر الليلي / النهاري</strong>
@@ -1314,6 +1375,15 @@
     const db = getFirestore(app);
 
     const WHATSAPP_NUMBER = "963962564221";
+    const DEFAULT_USD_TO_SYP = 156;
+    const CURRENCY_KEY = "noon_zoe_currency";
+    const RATE_KEY = "noon_zoe_usd_to_syp";
+
+    let currentCurrency = localStorage.getItem(CURRENCY_KEY) === "SYP" ? "SYP" : "USD";
+    let usdToSypRate = (() => {
+      const saved = parseFloat(localStorage.getItem(RATE_KEY));
+      return (!isNaN(saved) && saved > 0) ? saved : DEFAULT_USD_TO_SYP;
+    })();
 
     const CATEGORIES = [
       "الكل",
@@ -1389,6 +1459,8 @@
     let searchQuery = "";
     let currentView = "homeView";
     let isHandlingPopState = false;
+    let activeModalProduct = null;
+    let activeModalMode = null; // "details" or "order"
 
     const orderModal = document.getElementById("orderModal");
     const modalProductTitle = document.getElementById("modalProductTitle");
@@ -1409,7 +1481,11 @@
 
     function closeOverlayWithoutHistory(overlayName) {
       if (overlayName === "lightbox") imageZoomLightbox.classList.remove("open");
-      if (overlayName === "orderModal") orderModal.classList.remove("open");
+      if (overlayName === "orderModal") {
+        orderModal.classList.remove("open");
+        activeModalProduct = null;
+        activeModalMode = null;
+      }
       if (overlayName === "settingsModal") settingsModal.classList.remove("open");
       if (overlayName === "socialModal") socialModal.classList.remove("open");
     }
@@ -1492,7 +1568,93 @@
       }
     }
 
+    function formatPrice(usdVal) {
+      const num = Number(usdVal) || 0;
+      if (currentCurrency === "SYP") {
+        const sypVal = Math.round(num * usdToSypRate);
+        return `${sypVal.toLocaleString("en-US")} ل.س`;
+      }
+      const formatted = num % 1 === 0
+        ? num.toLocaleString("en-US")
+        : num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return `$${formatted}`;
+    }
+
+    function syncCurrencyUI() {
+      const badgeEl = document.getElementById("currencyBadgeText");
+      const prodTextEl = document.getElementById("productsCurrencyText");
+      const descEl = document.getElementById("currentCurrencyDesc");
+      const settingsBtnEl = document.getElementById("settingsCurrencyBtn");
+      const rateInputEl = document.getElementById("usdToSypInput");
+
+      if (currentCurrency === "SYP") {
+        if (badgeEl) badgeEl.textContent = "ل.س (SYP)";
+        if (prodTextEl) prodTextEl.textContent = "ل.س ← $";
+        if (descEl) descEl.textContent = `الحالية: ليرة سورية (1$ = ${usdToSypRate} ل.س)`;
+        if (settingsBtnEl) settingsBtnEl.textContent = "تبديل إلى دولار ($)";
+      } else {
+        if (badgeEl) badgeEl.textContent = "USD ($)";
+        if (prodTextEl) prodTextEl.textContent = "$ ← ل.س";
+        if (descEl) descEl.textContent = `الحالية: دولار أمريكي (1$ = ${usdToSypRate} ل.س)`;
+        if (settingsBtnEl) settingsBtnEl.textContent = "تبديل إلى ل.س";
+      }
+      if (rateInputEl && document.activeElement !== rateInputEl) {
+        rateInputEl.value = String(usdToSypRate);
+      }
+    }
+
+    function refreshPricesEverywhere() {
+      syncCurrencyUI();
+      renderProducts();
+      if (orderModal.classList.contains("open") && activeModalProduct) {
+        if (activeModalMode === "order") {
+          renderOrderFormInModal(activeModalProduct);
+        } else if (activeModalMode === "details") {
+          renderProductDetailsContent(activeModalProduct);
+        }
+      }
+    }
+
+    function toggleCurrency() {
+      currentCurrency = currentCurrency === "USD" ? "SYP" : "USD";
+      localStorage.setItem(CURRENCY_KEY, currentCurrency);
+      refreshPricesEverywhere();
+    }
+
+    document.getElementById("headerCurrencyBtn").addEventListener("click", toggleCurrency);
+    document.getElementById("productsCurrencyBtn").addEventListener("click", toggleCurrency);
+    document.getElementById("settingsCurrencyBtn").addEventListener("click", toggleCurrency);
+
+    function applyNewExchangeRate(newVal) {
+      const parsed = parseFloat(normalizeDigits(String(newVal)));
+      if (isNaN(parsed) || parsed <= 0) {
+        alert("يرجى إدخال سعر صرف صحيح أكبر من صفر.");
+        return;
+      }
+      usdToSypRate = parsed;
+      localStorage.setItem(RATE_KEY, String(usdToSypRate));
+      refreshPricesEverywhere();
+    }
+
+    document.getElementById("saveRateBtn").addEventListener("click", () => {
+      applyNewExchangeRate(document.getElementById("usdToSypInput").value);
+    });
+
+    document.getElementById("usdToSypInput").addEventListener("input", (e) => {
+      const parsed = parseFloat(normalizeDigits(e.target.value));
+      if (!isNaN(parsed) && parsed > 0) {
+        usdToSypRate = parsed;
+        localStorage.setItem(RATE_KEY, String(usdToSypRate));
+        refreshPricesEverywhere();
+      }
+    });
+
+    document.getElementById("resetRateBtn").addEventListener("click", () => {
+      applyNewExchangeRate(DEFAULT_USD_TO_SYP);
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
+      syncCurrencyUI();
       renderHomeCategories();
       renderCategories();
       renderProducts();
@@ -1504,14 +1666,6 @@
         if (splash) splash.classList.add("hide");
       }, 1500);
     });
-
-    function formatPrice(val) {
-      const num = Number(val) || 0;
-      const formatted = num % 1 === 0
-        ? num.toLocaleString("en-US")
-        : num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      return `$${formatted}`;
-    }
 
     function normalizeDigits(str) {
       const arabicMap = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
@@ -1539,13 +1693,20 @@
     function closeModalWithHistory(modalEl, name) {
       if (modalEl.classList.contains("open")) {
         modalEl.classList.remove("open");
+        if (name === "orderModal") {
+          activeModalProduct = null;
+          activeModalMode = null;
+        }
         if (history.state && history.state.kind === "overlay" && history.state.overlay === name) {
           history.back();
         }
       }
     }
 
-    document.getElementById("openSettingsBtn").addEventListener("click", () => openModalWithHistory(settingsModal, "settingsModal"));
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      syncCurrencyUI();
+      openModalWithHistory(settingsModal, "settingsModal");
+    });
     document.getElementById("closeSettingsModal").addEventListener("click", () => closeModalWithHistory(settingsModal, "settingsModal"));
     settingsModal.addEventListener("click", (e) => {
       if (e.target === settingsModal) closeModalWithHistory(settingsModal, "settingsModal");
@@ -1772,7 +1933,9 @@
       }
     }
 
-    function openProductDetailsModal(product) {
+    function renderProductDetailsContent(product) {
+      activeModalProduct = product;
+      activeModalMode = "details";
       modalProductTitle.textContent = product.name;
       const colors = (product.colors || []).join("، ") || "حسب المتوفر";
       const sizes = (product.sizes && product.sizes.length) ? product.sizes.join("، ") : "غير محدد";
@@ -1783,7 +1946,10 @@
 
       modalProductBody.innerHTML = `
         ${buildGalleryHtml(imgs, "detailsGalleryBox", "detailsThumbs", product.name)}
-        <div style="font-size:1.08rem; font-weight:800; color:var(--gold); margin-bottom:10px;">السعر: ${formatPrice(product.price)}</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          <div style="font-size:1.08rem; font-weight:800; color:var(--gold);">السعر: ${formatPrice(product.price)}</div>
+          <button type="button" class="currency-toggle-btn" id="modalCurrencyToggle">💱 تبديل العملة</button>
+        </div>
 
         <div class="detail-box">
           <strong style="color:var(--gold); display:block; margin-bottom:4px;">التفاصيل والخامة:</strong>
@@ -1802,14 +1968,20 @@
 
       bindGalleryEvents(modalProductBody, imgs, "detailsGalleryBox", "detailsThumbs", product.name);
 
+      document.getElementById("modalCurrencyToggle").addEventListener("click", toggleCurrency);
       document.getElementById("detailsOrderNowBtn").addEventListener("click", () => {
         renderOrderFormInModal(product);
       });
+    }
 
+    function openProductDetailsModal(product) {
+      renderProductDetailsContent(product);
       openModalWithHistory(orderModal, "orderModal");
     }
 
     function renderOrderFormInModal(product) {
+      activeModalProduct = product;
+      activeModalMode = "order";
       modalProductTitle.textContent = product.name;
       const colors = (product.colors && product.colors.length) ? product.colors : ["افتراضي"];
       const sizes = product.sizes || [];
@@ -1820,7 +1992,10 @@
       modalProductBody.innerHTML = `
         ${buildGalleryHtml(imgs, "orderGalleryBox", "orderThumbs", product.name)}
         <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">${product.description || ""}</p>
-        <div style="font-size:1.05rem; font-weight:800; color:var(--gold); margin-bottom:12px;">السعر: ${formatPrice(product.price)}</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+          <div style="font-size:1.05rem; font-weight:800; color:var(--gold);">السعر: ${formatPrice(product.price)}</div>
+          <button type="button" class="currency-toggle-btn" id="orderCurrencyToggle">💱 تبديل العملة</button>
+        </div>
 
         <div class="form-group">
           <label>اختر اللون المطلوب (إجباري) *</label>
@@ -1858,6 +2033,7 @@
       `;
 
       bindGalleryEvents(modalProductBody, imgs, "orderGalleryBox", "orderThumbs", product.name);
+      document.getElementById("orderCurrencyToggle").addEventListener("click", toggleCurrency);
 
       document.querySelectorAll("#orderColorChips .opt-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1920,7 +2096,7 @@
 
     function resetWelcomeMessage() {
       if (aiChatBox && aiChatBox.children.length === 0) {
-        appendChatMsg("أهلاً بك في NOON ZOE! 👋\nأنا مساعدك الذكي للألبسة؛ بقدر أساعدك تختار من القسم الرجالي أو النسواني حسب ميزانيتك، أو أجاوبك عن الشحن لكل المحافظات في سوريا.", "bot");
+        appendChatMsg("أهلاً بك في NOON ZOE! 👋\nأنا مساعدك الذكي للألبسة؛ بقدر أساعدك تختار من القسم الرجالي أو النسواني حسب ميزانيتك بالدولار أو الليرة السورية، أو أجاوبك عن الشحن لكل المحافظات في سوريا.", "bot");
       }
     }
 
@@ -1990,11 +2166,13 @@
       }
 
       const budgetMatch = q.match(/(\d+(?:\.\d+)?)/);
-      if (budgetMatch && (q.includes("ميزان") || q.includes("سعر") || q.includes("تحت") || q.includes("اقل") || q.includes("أقل") || q.includes("$") || q.includes("دولار"))) {
-        const maxBudget = parseFloat(budgetMatch[1]);
-        const within = allProducts.filter(p => Number(p.price) <= maxBudget);
-        if (!within.length) return `ما في قطع حالياً ضمن ميزانية ${formatPrice(maxBudget)}.`;
-        return `قطع مناسبة لميزانية ${formatPrice(maxBudget)}:\n\n` + within.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${p.category}) — ${formatPrice(p.price)}`).join("\n");
+      if (budgetMatch && (q.includes("ميزان") || q.includes("سعر") || q.includes("تحت") || q.includes("اقل") || q.includes("أقل") || q.includes("$") || q.includes("دولار") || q.includes("ليرة") || q.includes("ل.س"))) {
+        const enteredNum = parseFloat(budgetMatch[1]);
+        const isSypQuery = q.includes("ليرة") || q.includes("ل.س") || q.includes("سوري");
+        const maxUsdBudget = isSypQuery ? (enteredNum / usdToSypRate) : enteredNum;
+        const within = allProducts.filter(p => Number(p.price) <= maxUsdBudget);
+        if (!within.length) return `ما في قطع حالياً ضمن هذه الميزانية.`;
+        return `قطع مناسبة لميزانيتك:\n\n` + within.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${p.category}) — ${formatPrice(p.price)}`).join("\n");
       }
 
       if (q.includes("ارخص") || q.includes("أرخص")) {
