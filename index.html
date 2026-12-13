@@ -63,10 +63,10 @@
 
     @keyframes gentleSway {
       0%, 100% {
-        transform: rotate(-3.5deg) translateY(0px);
+        transform: scale(1.16) rotate(-3.5deg) translateY(0px);
       }
       50% {
-        transform: rotate(3.5deg) translateY(-2px);
+        transform: scale(1.16) rotate(3.5deg) translateY(-2px);
       }
     }
 
@@ -91,14 +91,27 @@
       pointer-events: none;
     }
 
-    .splash-logo-frameless {
+    .splash-logo-wrap {
       width: 108px;
       height: 108px;
       border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .splash-logo-frameless {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
       border: none;
       box-shadow: none;
+      transform: scale(1.16);
       animation: gentleSway 3.2s ease-in-out infinite;
     }
 
@@ -167,13 +180,24 @@
       cursor: pointer;
     }
 
-    .brand-logo {
+    .brand-logo-wrap {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      object-fit: cover;
+      overflow: hidden;
+      flex-shrink: 0;
       border: none;
       box-shadow: none;
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: none;
+      box-shadow: none;
+      transform: scale(1.16);
     }
 
     .brand-name {
@@ -231,17 +255,26 @@
       gap: 8px;
     }
 
-    .menu-logo-sway {
+    .menu-logo-wrap {
       width: 34px;
       height: 34px;
       min-width: 34px;
       border-radius: 50%;
+      overflow: hidden;
+      border: none;
+      box-shadow: none;
+      cursor: pointer;
+    }
+
+    .menu-logo-sway {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
+      display: block;
       border: none;
       box-shadow: none;
       animation: gentleSway 3.4s ease-in-out infinite;
       transform-origin: center center;
-      cursor: pointer;
     }
 
     .menu-tabs-grid {
@@ -358,14 +391,23 @@
       text-align: center;
     }
 
-    .hero-logo-sway {
+    .hero-logo-wrap {
       width: 92px;
       height: 92px;
       border-radius: 50%;
-      object-fit: cover;
+      overflow: hidden;
+      margin-bottom: 10px;
       border: none;
       box-shadow: none;
-      margin-bottom: 10px;
+    }
+
+    .hero-logo-sway {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: none;
+      box-shadow: none;
       animation: gentleSway 3.4s ease-in-out infinite;
     }
 
@@ -1132,7 +1174,9 @@
 
   <!-- Splash Screen -->
   <div id="splash">
-    <img src="noon.jpg" alt="NOON ZOE Logo" class="splash-logo-frameless" onerror="this.style.display='none'">
+    <div class="splash-logo-wrap">
+      <img src="noon.jpg?v=20261213_3" alt="NOON ZOE Logo" class="splash-logo-frameless" onerror="this.parentElement.style.display='none'">
+    </div>
     <div class="splash-title">NOON ZOE</div>
     <p class="splash-sub">أهلاً بك في NOON ZOE — أناقة، اختيارات مدروسة، واختيارك بيصلك وين ما كنت بسوريا</p>
     <div class="loader-bar">
@@ -1144,7 +1188,9 @@
   <header>
     <div class="nav-container">
       <div class="brand" id="brandHomeBtn">
-        <img src="noon.jpg" alt="NOON ZOE" class="brand-logo" onerror="this.style.display='none'">
+        <div class="brand-logo-wrap">
+          <img src="noon.jpg?v=20261213_3" alt="NOON ZOE" class="brand-logo" onerror="this.parentElement.style.display='none'">
+        </div>
         <div>
           <span class="brand-name">NOON ZOE</span>
           <span class="brand-tag">ألبسة مختارة بعناية — سوريا</span>
@@ -1162,7 +1208,9 @@
 
     <nav class="main-menu" aria-label="القائمة الرئيسية">
       <div class="main-menu-inner">
-        <img src="noon.jpg" alt="NOON ZOE Logo" class="menu-logo-sway" id="menuLogoBtn" title="NOON ZOE" onerror="this.style.display='none'">
+        <div class="menu-logo-wrap" id="menuLogoBtn" title="NOON ZOE">
+          <img src="noon.jpg?v=20261213_3" alt="NOON ZOE Logo" class="menu-logo-sway" onerror="this.parentElement.style.display='none'">
+        </div>
         <div class="menu-tabs-grid">
           <button class="menu-tab active" data-view="homeView" id="tabHome">🏠 الرئيسية</button>
           <button class="menu-tab" data-view="productsView" id="tabProducts">👔 الألبسة</button>
@@ -1177,7 +1225,9 @@
     <!-- 1. HOME / OVERVIEW VIEW -->
     <section id="homeView" class="view-section active">
       <div class="hero-card">
-        <img src="noon.jpg" alt="شعار NOON ZOE" class="hero-logo-sway" onerror="this.style.display='none'">
+        <div class="hero-logo-wrap">
+          <img src="noon.jpg?v=20261213_3" alt="شعار NOON ZOE" class="hero-logo-sway" onerror="this.parentElement.style.display='none'">
+        </div>
         <h1>NOON ZOE — أناقة واختيارات مدروسة</h1>
         <p>
           متجر متخصص بالألبسة العصرية والكلاسيكية في سوريا. ننتقي قطعنا من أجود الأنواع والأقمشة بعناية فائقة لتمنحك إطلالة متكاملة، راحة في اللبس، وثباتاً يدوم.
@@ -1378,6 +1428,7 @@
     const DEFAULT_USD_TO_SYP = 156;
     const CURRENCY_KEY = "noon_zoe_currency";
     const RATE_KEY = "noon_zoe_usd_to_syp";
+    const LOGO_SRC = "noon.jpg?v=20261213_3";
 
     let currentCurrency = localStorage.getItem(CURRENCY_KEY) === "SYP" ? "SYP" : "USD";
     let usdToSypRate = (() => {
@@ -1417,7 +1468,7 @@
       if (typeof product.image === "string" && !product.image.startsWith("data:") && product.image.trim()) {
         return [product.image.trim()];
       }
-      return ["noon.jpg"];
+      return [LOGO_SRC];
     }
 
     const PRODUCTS_CACHE_KEY = "noon_zoe_products_light_v1";
@@ -1428,8 +1479,8 @@
         name: p.name || "",
         category: p.category || "قسم رجالي",
         price: Number(p.price) || 0,
-        images: imgs.length ? imgs : ["noon.jpg"],
-        image: imgs[0] || "noon.jpg",
+        images: imgs.length ? imgs : [LOGO_SRC],
+        image: imgs[0] || LOGO_SRC,
         colors: Array.isArray(p.colors) ? p.colors : [],
         sizes: Array.isArray(p.sizes) ? p.sizes : [],
         description: p.description || "",
@@ -1460,7 +1511,7 @@
     let currentView = "homeView";
     let isHandlingPopState = false;
     let activeModalProduct = null;
-    let activeModalMode = null; // "details" or "order"
+    let activeModalMode = null;
 
     const orderModal = document.getElementById("orderModal");
     const modalProductTitle = document.getElementById("modalProductTitle");
@@ -1653,7 +1704,14 @@
       applyNewExchangeRate(DEFAULT_USD_TO_SYP);
     });
 
+    function refreshBrandLogos() {
+      document.querySelectorAll("img[src^='noon.jpg']").forEach(img => {
+        img.src = LOGO_SRC;
+      });
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
+      refreshBrandLogos();
       syncCurrencyUI();
       renderHomeCategories();
       renderCategories();
@@ -1779,7 +1837,7 @@
 
     const productsGrid = document.getElementById("productsGrid");
 
-    function attachImageLoadingIndicator(boxEl, imgEl, fallbackUrl = "noon.jpg") {
+    function attachImageLoadingIndicator(boxEl, imgEl, fallbackUrl = LOGO_SRC) {
       if (!boxEl || !imgEl) return;
       const finish = () => boxEl.classList.remove("is-loading");
       if (imgEl.complete && imgEl.naturalWidth > 0) {
@@ -1816,7 +1874,7 @@
         const card = document.createElement("article");
         card.className = "product-card";
         const imgs = getProductImages(product);
-        const firstImg = imgs[0] || "noon.jpg";
+        const firstImg = imgs[0] || LOGO_SRC;
 
         card.innerHTML = `
           <div>
@@ -1866,7 +1924,7 @@
     }
 
     function openImageZoomLightbox(imgSrc, altText = "") {
-      zoomLightboxImg.src = imgSrc || "noon.jpg";
+      zoomLightboxImg.src = imgSrc || LOGO_SRC;
       zoomLightboxImg.alt = altText;
       applyZoomScale(1);
       openModalWithHistory(imageZoomLightbox, "lightbox");
@@ -1886,7 +1944,7 @@
         <div class="thumbs-strip" id="${thumbsId}">
           ${imgs.map((u, idx) => `
             <button type="button" class="thumb-item ${idx === 0 ? "active" : ""}" data-thumb-idx="${idx}" title="صورة ${idx + 1}">
-              <img src="${u}" alt="${productName} - ${idx + 1}" onerror="this.src='noon.jpg'">
+              <img src="${u}" alt="${productName} - ${idx + 1}" onerror="this.src='${LOGO_SRC}'">
             </button>
           `).join("")}
         </div>
@@ -1902,7 +1960,7 @@
     }
 
     function bindGalleryEvents(container, imgs, mainBoxId, thumbsId, productName) {
-      let activeSrc = imgs[0] || "noon.jpg";
+      let activeSrc = imgs[0] || LOGO_SRC;
       const box = container.querySelector(`#${mainBoxId}`);
       const img = box.querySelector(".product-img");
 
