@@ -143,7 +143,7 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
-      animation: loadBar 1.5s ease forwards;
+      animation: loadBar 1.4s ease forwards;
     }
 
     @keyframes loadBar {
@@ -1169,13 +1169,25 @@
       cursor: zoom-out;
     }
   </style>
+  <script>
+    (function () {
+      function hideSplashNow() {
+        var el = document.getElementById("splash");
+        if (el) el.classList.add("hide");
+      }
+      setTimeout(hideSplashNow, 1500);
+      window.addEventListener("load", function () {
+        setTimeout(hideSplashNow, 400);
+      });
+    })();
+  </script>
 </head>
 <body>
 
   <!-- Splash Screen -->
   <div id="splash">
     <div class="splash-logo-wrap">
-      <img src="noon.jpg?v=20261213_6" alt="NOON ZOE Logo" class="splash-logo-frameless" onerror="this.parentElement.style.display='none'">
+      <img src="noon.jpg?v=20261213_10" alt="NOON ZOE Logo" class="splash-logo-frameless" onerror="this.parentElement.style.display='none'">
     </div>
     <div class="splash-title">NOON ZOE</div>
     <p class="splash-sub" id="splashSubText">أهلاً بك في NOON ZOE — أناقة، اختيارات مدروسة، واختيارك بيصلك وين ما كنت بسوريا</p>
@@ -1189,7 +1201,7 @@
     <div class="nav-container">
       <div class="brand" id="brandHomeBtn">
         <div class="brand-logo-wrap">
-          <img src="noon.jpg?v=20261213_6" alt="NOON ZOE" class="brand-logo" onerror="this.parentElement.style.display='none'">
+          <img src="noon.jpg?v=20261213_10" alt="NOON ZOE" class="brand-logo" onerror="this.parentElement.style.display='none'">
         </div>
         <div>
           <span class="brand-name">NOON ZOE</span>
@@ -1209,7 +1221,7 @@
     <nav class="main-menu" aria-label="القائمة الرئيسية">
       <div class="main-menu-inner">
         <div class="menu-logo-wrap" id="menuLogoBtn" title="NOON ZOE">
-          <img src="noon.jpg?v=20261213_6" alt="NOON ZOE Logo" class="menu-logo-sway" onerror="this.parentElement.style.display='none'">
+          <img src="noon.jpg?v=20261213_10" alt="NOON ZOE Logo" class="menu-logo-sway" onerror="this.parentElement.style.display='none'">
         </div>
         <div class="menu-tabs-grid">
           <button class="menu-tab active" data-view="homeView" id="tabHome">🏠 <span id="tabHomeText">الرئيسية</span></button>
@@ -1226,7 +1238,7 @@
     <section id="homeView" class="view-section active">
       <div class="hero-card">
         <div class="hero-logo-wrap">
-          <img src="noon.jpg?v=20261213_6" alt="شعار NOON ZOE" class="hero-logo-sway" onerror="this.parentElement.style.display='none'">
+          <img src="noon.jpg?v=20261213_10" alt="شعار NOON ZOE" class="hero-logo-sway" onerror="this.parentElement.style.display='none'">
         </div>
         <h1 id="heroTitle">NOON ZOE — أناقة واختيارات مدروسة</h1>
         <p id="heroDesc">
@@ -1421,7 +1433,7 @@
     const DEFAULT_USD_TO_SYP = 156;
     const CURRENCY_KEY = "noon_zoe_currency";
     const LANG_KEY = "noon_zoe_lang";
-    const LOGO_SRC = "noon.jpg?v=20261213_6";
+    const LOGO_SRC = "noon.jpg?v=20261213_10";
 
     const I18N = {
       ar: {
@@ -1641,11 +1653,11 @@
     function getProductImages(product) {
       if (Array.isArray(product.images) && product.images.length) {
         return product.images
-          .map(u => typeof u === "string" && !u.startsWith("data:") ? u.trim() : "")
+          .map(u => typeof u === "string" ? u.trim() : "")
           .filter(Boolean)
           .slice(0, 3);
       }
-      if (typeof product.image === "string" && !product.image.startsWith("data:") && product.image.trim()) {
+      if (typeof product.image === "string" && product.image.trim()) {
         return [product.image.trim()];
       }
       return [LOGO_SRC];
@@ -1659,6 +1671,7 @@
         name: p.name || "",
         category: p.category || "قسم رجالي",
         price: Number(p.price) || 0,
+        priceCurrency: p.priceCurrency === "SYP" ? "SYP" : "USD",
         images: imgs.length ? imgs : [LOGO_SRC],
         image: imgs[0] || LOGO_SRC,
         colors: Array.isArray(p.colors) ? p.colors : [],
@@ -1728,6 +1741,18 @@
       } catch (_) {}
     }
 
+    function ensureBaseHistoryStack() {
+      try {
+        const currentState = history.state;
+        if (!currentState || !currentState.kind) {
+          history.replaceState({ kind: "root", view: "homeView" }, "", window.location.href);
+          if (currentView !== "homeView") {
+            history.pushState({ kind: "view", view: currentView }, "", window.location.href);
+          }
+        }
+      } catch (_) {}
+    }
+
     function applyViewState(viewId) {
       currentView = viewId;
       document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
@@ -1741,10 +1766,15 @@
     }
 
     function switchView(viewId, recordHistory = true) {
+      ensureBaseHistoryStack();
       const changed = currentView !== viewId;
       applyViewState(viewId);
       if (recordHistory && changed && !isHandlingPopState) {
-        pushNavState({ kind: "view", view: viewId });
+        if (viewId === "homeView") {
+          pushNavState({ kind: "root", view: "homeView" });
+        } else {
+          pushNavState({ kind: "view", view: viewId });
+        }
       }
     }
 
@@ -1784,31 +1814,44 @@
         renderCategories();
         renderProducts();
       }
+      try {
+        history.replaceState({ kind: "root", view: "homeView" }, "", window.location.href);
+      } catch (_) {}
+
       if (viewParam === "products" || catParam) {
         applyViewState("productsView");
         try {
-          history.replaceState({ kind: "view", view: "homeView" }, "", window.location.href);
           history.pushState({ kind: "view", view: "productsView" }, "", window.location.href);
         } catch (_) {}
         const splash = document.getElementById("splash");
         if (splash) splash.classList.add("hide");
-      } else {
-        try {
-          history.replaceState({ kind: "view", view: "homeView" }, "", window.location.href);
-        } catch (_) {}
       }
     }
 
-    function formatPrice(usdVal) {
-      const num = Number(usdVal) || 0;
-      if (currentCurrency === "SYP") {
+    function formatPrice(priceVal, itemCurrency = "USD") {
+      const num = Number(priceVal) || 0;
+      const baseCurr = itemCurrency === "SYP" ? "SYP" : "USD";
+
+      if (currentCurrency === baseCurr) {
+        if (baseCurr === "SYP") {
+          return `${Math.round(num).toLocaleString("en-US")} ${t("sypUnit")}`;
+        }
+        const formatted = num % 1 === 0
+          ? num.toLocaleString("en-US")
+          : num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return `${t("usdUnit")}${formatted}`;
+      }
+
+      if (currentCurrency === "SYP" && baseCurr === "USD") {
         const sypVal = Math.round(num * usdToSypRate);
         return `${sypVal.toLocaleString("en-US")} ${t("sypUnit")}`;
       }
-      const formatted = num % 1 === 0
-        ? num.toLocaleString("en-US")
-        : num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      return `${t("usdUnit")}${formatted}`;
+
+      const usdVal = num / usdToSypRate;
+      const formattedUsd = usdVal % 1 === 0
+        ? usdVal.toLocaleString("en-US")
+        : usdVal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return `${t("usdUnit")}${formattedUsd}`;
     }
 
     function syncCurrencyUI() {
@@ -1962,6 +2005,7 @@
     });
 
     function openModalWithHistory(modalEl, name) {
+      ensureBaseHistoryStack();
       if (!modalEl.classList.contains("open")) {
         modalEl.classList.add("open");
         pushNavState({ kind: "overlay", overlay: name });
@@ -2105,7 +2149,7 @@
             <div class="product-body">
               <span class="product-cat">${localizeCategoryLabel(product.category)}</span>
               <h3 class="product-title">${product.name}</h3>
-              <div class="product-price">${formatPrice(product.price)}</div>
+              <div class="product-price">${formatPrice(product.price, product.priceCurrency)}</div>
             </div>
           </div>
           <div class="product-actions">
@@ -2225,7 +2269,7 @@
       modalProductBody.innerHTML = `
         ${buildGalleryHtml(imgs, "detailsGalleryBox", "detailsThumbs", product.name)}
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <div style="font-size:1.08rem; font-weight:800; color:var(--gold);">${t("priceLabel")}: ${formatPrice(product.price)}</div>
+          <div style="font-size:1.08rem; font-weight:800; color:var(--gold);">${t("priceLabel")}: ${formatPrice(product.price, product.priceCurrency)}</div>
           <button type="button" class="currency-toggle-btn" id="modalCurrencyToggle">${t("switchCurrBtn")}</button>
         </div>
 
@@ -2271,7 +2315,7 @@
         ${buildGalleryHtml(imgs, "orderGalleryBox", "orderThumbs", product.name)}
         <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">${product.description || ""}</p>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-          <div style="font-size:1.05rem; font-weight:800; color:var(--gold);">${t("priceLabel")}: ${formatPrice(product.price)}</div>
+          <div style="font-size:1.05rem; font-weight:800; color:var(--gold);">${t("priceLabel")}: ${formatPrice(product.price, product.priceCurrency)}</div>
           <button type="button" class="currency-toggle-btn" id="orderCurrencyToggle">${t("switchCurrBtn")}</button>
         </div>
 
@@ -2352,7 +2396,7 @@
 `Hello NOON ZOE, I would like to order an apparel item:
 • Item: ${product.name}
 • Section: ${localizeCategoryLabel(product.category)}
-• Price: ${formatPrice(product.price)}
+• Price: ${formatPrice(product.price, product.priceCurrency)}
 • Color: ${chosenColor}${chosenSize ? `\n• Size: ${chosenSize}` : ""}
 • Name: ${name}
 • Governorate / Address & Phone: ${info}
@@ -2361,7 +2405,7 @@
 `مرحباً NOON ZOE، أود طلب قطعة ألبسة:
 • المنتج: ${product.name}
 • القسم: ${product.category}
-• السعر: ${formatPrice(product.price)}
+• السعر: ${formatPrice(product.price, product.priceCurrency)}
 • اللون: ${chosenColor}${chosenSize ? `\n• المقاس: ${chosenSize}` : ""}
 • الاسم: ${name}
 • المحافظة والعنوان والتواصل: ${info}
@@ -2436,6 +2480,11 @@
       }, 320);
     }
 
+    function getComparableUsdPrice(p) {
+      const num = Number(p.price) || 0;
+      return p.priceCurrency === "SYP" ? (num / usdToSypRate) : num;
+    }
+
     function generateSmartReply(userText) {
       const raw = userText.trim();
       const q = normalizeDigits(raw).toLowerCase();
@@ -2452,7 +2501,7 @@
           return currentLang === "en" ? "No items are currently listed in the Men's section." : "لا توجد قطع مضافة حالياً في القسم الرجالي.";
         }
         const heading = currentLang === "en" ? "Items in Men's section:\n\n" : "القطع المتوفرة في القسم الرجالي:\n\n";
-        return heading + menItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} — ${formatPrice(p.price)}`).join("\n");
+        return heading + menItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} — ${formatPrice(p.price, p.priceCurrency)}`).join("\n");
       }
 
       if (q.includes("نسواني") || q.includes("صبايا") || q.includes("نساء") || q.includes("women") || q.includes("woman")) {
@@ -2461,7 +2510,7 @@
           return currentLang === "en" ? "No items are currently listed in the Women's section." : "لا توجد قطع مضافة حالياً في القسم النسواني.";
         }
         const heading = currentLang === "en" ? "Items in Women's section:\n\n" : "القطع المتوفرة في القسم النسواني:\n\n";
-        return heading + womenItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} — ${formatPrice(p.price)}`).join("\n");
+        return heading + womenItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} — ${formatPrice(p.price, p.priceCurrency)}`).join("\n");
       }
 
       const budgetMatch = q.match(/(\d+(?:\.\d+)?)/);
@@ -2469,21 +2518,21 @@
         const enteredNum = parseFloat(budgetMatch[1]);
         const isSypQuery = q.includes("ليرة") || q.includes("ل.س") || q.includes("سوري") || q.includes("syp");
         const maxUsdBudget = isSypQuery ? (enteredNum / usdToSypRate) : enteredNum;
-        const within = allProducts.filter(p => Number(p.price) <= maxUsdBudget);
+        const within = allProducts.filter(p => getComparableUsdPrice(p) <= maxUsdBudget);
         if (!within.length) {
           return currentLang === "en" ? "No items match this budget right now." : "ما في قطع حالياً ضمن هذه الميزانية.";
         }
         const heading = currentLang === "en" ? "Items matching your budget:\n\n" : "قطع مناسبة لميزانيتك:\n\n";
-        return heading + within.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${localizeCategoryLabel(p.category)}) — ${formatPrice(p.price)}`).join("\n");
+        return heading + within.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${localizeCategoryLabel(p.category)}) — ${formatPrice(p.price, p.priceCurrency)}`).join("\n");
       }
 
       if (q.includes("ارخص") || q.includes("أرخص") || q.includes("cheap") || q.includes("lowest")) {
         if (!allProducts.length) {
           return currentLang === "en" ? "No products available yet." : "لا توجد منتجات مضافة حالياً.";
         }
-        const sorted = [...allProducts].sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+        const sorted = [...allProducts].sort((a, b) => getComparableUsdPrice(a) - getComparableUsdPrice(b));
         const heading = currentLang === "en" ? "Lowest priced items:\n\n" : "أرخص القطع المتوفرة حالياً:\n\n";
-        return heading + sorted.slice(0, 4).map((p, i) => `${i + 1}. ${p.name} (${localizeCategoryLabel(p.category)}) — ${formatPrice(p.price)}`).join("\n");
+        return heading + sorted.slice(0, 4).map((p, i) => `${i + 1}. ${p.name} (${localizeCategoryLabel(p.category)}) — ${formatPrice(p.price, p.priceCurrency)}`).join("\n");
       }
 
       const matched = allProducts.filter(p =>
@@ -2492,7 +2541,7 @@
 
       if (matched.length) {
         const heading = currentLang === "en" ? "Matching items:\n\n" : "إليك القطع المطابقة لبحثك:\n\n";
-        return heading + matched.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${localizeCategoryLabel(p.category)}) — ${formatPrice(p.price)}`).join("\n");
+        return heading + matched.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${localizeCategoryLabel(p.category)}) — ${formatPrice(p.price, p.priceCurrency)}`).join("\n");
       }
 
       return currentLang === "en"
