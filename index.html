@@ -614,7 +614,7 @@
     }
 
     .product-img-box.is-loading::after {
-      content: "جاري تحميل الصور...";
+      content: attr(data-loading-text);
       position: absolute;
       inset: 0;
       display: flex;
@@ -974,7 +974,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -982,11 +982,9 @@
       border-bottom: none;
     }
 
-    .rate-input-row {
+    .lang-switch-group {
       display: flex;
       gap: 6px;
-      align-items: center;
-      margin-top: 8px;
     }
 
     .detail-box {
@@ -1177,10 +1175,10 @@
   <!-- Splash Screen -->
   <div id="splash">
     <div class="splash-logo-wrap">
-      <img src="noon.jpg?v=20261213_5" alt="NOON ZOE Logo" class="splash-logo-frameless" onerror="this.parentElement.style.display='none'">
+      <img src="noon.jpg?v=20261213_6" alt="NOON ZOE Logo" class="splash-logo-frameless" onerror="this.parentElement.style.display='none'">
     </div>
     <div class="splash-title">NOON ZOE</div>
-    <p class="splash-sub">أهلاً بك في NOON ZOE — أناقة، اختيارات مدروسة، واختيارك بيصلك وين ما كنت بسوريا</p>
+    <p class="splash-sub" id="splashSubText">أهلاً بك في NOON ZOE — أناقة، اختيارات مدروسة، واختيارك بيصلك وين ما كنت بسوريا</p>
     <div class="loader-bar">
       <div class="loader-fill"></div>
     </div>
@@ -1191,32 +1189,32 @@
     <div class="nav-container">
       <div class="brand" id="brandHomeBtn">
         <div class="brand-logo-wrap">
-          <img src="noon.jpg?v=20261213_5" alt="NOON ZOE" class="brand-logo" onerror="this.parentElement.style.display='none'">
+          <img src="noon.jpg?v=20261213_6" alt="NOON ZOE" class="brand-logo" onerror="this.parentElement.style.display='none'">
         </div>
         <div>
           <span class="brand-name">NOON ZOE</span>
-          <span class="brand-tag">ألبسة مختارة بعناية — سوريا</span>
+          <span class="brand-tag" id="headerBrandTag">ألبسة مختارة بعناية — سوريا</span>
         </div>
       </div>
 
       <div class="nav-actions">
-        <button type="button" class="currency-toggle-btn" id="headerCurrencyBtn" title="تبديل العملة بين الدولار والليرة السورية">
+        <button type="button" class="currency-toggle-btn" id="headerCurrencyBtn" title="تبديل العملة">
           💱 <span id="currencyBadgeText">USD ($)</span>
         </button>
-        <button class="btn btn-outline" id="openSocialBtn" title="إنستغرام">📸 إنستغرام</button>
-        <button class="btn btn-outline" id="openSettingsBtn" title="الإعدادات">⚙️ الإعدادات</button>
+        <button class="btn btn-outline" id="openSocialBtn">📸 <span id="headerIgText">إنستغرام</span></button>
+        <button class="btn btn-outline" id="openSettingsBtn">⚙️ <span id="headerSettingsText">الإعدادات</span></button>
       </div>
     </div>
 
     <nav class="main-menu" aria-label="القائمة الرئيسية">
       <div class="main-menu-inner">
         <div class="menu-logo-wrap" id="menuLogoBtn" title="NOON ZOE">
-          <img src="noon.jpg?v=20261213_5" alt="NOON ZOE Logo" class="menu-logo-sway" onerror="this.parentElement.style.display='none'">
+          <img src="noon.jpg?v=20261213_6" alt="NOON ZOE Logo" class="menu-logo-sway" onerror="this.parentElement.style.display='none'">
         </div>
         <div class="menu-tabs-grid">
-          <button class="menu-tab active" data-view="homeView" id="tabHome">🏠 الرئيسية</button>
-          <button class="menu-tab" data-view="productsView" id="tabProducts">👔 الألبسة</button>
-          <button class="menu-tab" data-view="aiView" id="tabAi">✨ المساعد الذكي</button>
+          <button class="menu-tab active" data-view="homeView" id="tabHome">🏠 <span id="tabHomeText">الرئيسية</span></button>
+          <button class="menu-tab" data-view="productsView" id="tabProducts">👔 <span id="tabProductsText">الألبسة</span></button>
+          <button class="menu-tab" data-view="aiView" id="tabAi">✨ <span id="tabAiText">المساعد الذكي</span></button>
         </div>
       </div>
     </nav>
@@ -1228,42 +1226,42 @@
     <section id="homeView" class="view-section active">
       <div class="hero-card">
         <div class="hero-logo-wrap">
-          <img src="noon.jpg?v=20261213_5" alt="شعار NOON ZOE" class="hero-logo-sway" onerror="this.parentElement.style.display='none'">
+          <img src="noon.jpg?v=20261213_6" alt="شعار NOON ZOE" class="hero-logo-sway" onerror="this.parentElement.style.display='none'">
         </div>
-        <h1>NOON ZOE — أناقة واختيارات مدروسة</h1>
-        <p>
+        <h1 id="heroTitle">NOON ZOE — أناقة واختيارات مدروسة</h1>
+        <p id="heroDesc">
           متجر متخصص بالألبسة العصرية والكلاسيكية في سوريا. ننتقي قطعنا من أجود الأنواع والأقمشة بعناية فائقة لتمنحك إطلالة متكاملة، راحة في اللبس، وثباتاً يدوم.
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-          <button class="btn btn-gold" id="heroBrowseBtn">👔 تصفّح الألبسة الآن</button>
-          <button class="btn btn-outline" id="heroAiBtn">✨ اسأل المساعد الذكي</button>
+          <button class="btn btn-gold" id="heroBrowseBtn">👔 <span id="heroBrowseText">تصفّح الألبسة الآن</span></button>
+          <button class="btn btn-outline" id="heroAiBtn">✨ <span id="heroAiText">اسأل المساعد الذكي</span></button>
         </div>
       </div>
 
       <div class="info-badges">
         <div class="info-box">
-          <h3>🇸🇾 مركزنا في سوريا وشحن لكافة المحافظات</h3>
-          <p>
+          <h3 id="badge1Title">🇸🇾 مركزنا في سوريا وشحن لكافة المحافظات</h3>
+          <p id="badge1Desc">
             ملاحظة هامة: مركزنا الرئيسي في سوريا، ويتوفر شحن وتوصيل لجميع المحافظات السورية أينما كنت.
           </p>
         </div>
 
         <div class="info-box">
-          <h3>🧵 أجود أنواع الألبسة</h3>
-          <p>
+          <h3 id="badge2Title">🧵 أجود أنواع الألبسة</h3>
+          <p id="badge2Desc">
             نركز على خامات مريحة ومتينة وتصاميم مدروسة تناسب الذوق الرفيع في مختلف الفصول والمناسبات.
           </p>
         </div>
 
         <div class="info-box">
-          <h3>📦 طلب سريع عبر واتساب</h3>
-          <p>
+          <h3 id="badge3Title">📦 طلب سريع عبر واتساب</h3>
+          <p id="badge3Desc">
             اختر القسم (رجالي أو نسواني)، حدد اللون والمقاس والصور، وأرسل طلبك مباشرة إلى الرقم 0962564221.
           </p>
         </div>
       </div>
 
-      <h2 class="section-heading">أقسام الألبسة</h2>
+      <h2 class="section-heading" id="homeCatsHeading">أقسام الألبسة</h2>
       <div class="home-cats-grid" id="homeCatsGrid"></div>
     </section>
 
@@ -1286,8 +1284,8 @@
     <section id="aiView" class="view-section">
       <div class="ai-section">
         <div class="ai-header">
-          <h2>✨ مساعد NOON ZOE الذكي</h2>
-          <p style="font-size: 0.85rem; color: var(--muted);">يساعدك في اختيار الألبسة الرجالية أو النسائية حسب ميزانيتك، المقاس، أو اللون.</p>
+          <h2 id="aiTitle">✨ مساعد NOON ZOE الذكي</h2>
+          <p id="aiSubtitle" style="font-size: 0.85rem; color: var(--muted);">يساعدك في اختيار الألبسة الرجالية أو النسائية حسب ميزانيتك، المقاس، أو اللون.</p>
         </div>
 
         <div class="quick-prompts" id="quickPromptsBar"></div>
@@ -1318,51 +1316,44 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
       <div class="modal-top">
-        <h3>إعدادات المتجر</h3>
+        <h3 id="settingsModalTitle">إعدادات المتجر</h3>
         <button class="close-btn" id="closeSettingsModal">✕</button>
       </div>
 
       <div class="settings-box">
         <div class="settings-row">
           <div>
-            <strong>عملة عرض الأسعار</strong>
-            <div style="font-size:0.8rem; color:var(--muted);" id="currentCurrencyDesc">الحالية: دولار أمريكي ($)</div>
+            <strong id="langSettingLabel">اللغة / Language</strong>
+            <div id="langSettingDesc" style="font-size:0.8rem; color:var(--muted);">اختر لغة عرض المتجر: العربية أو الإنجليزية</div>
           </div>
-          <button type="button" class="btn btn-gold" id="settingsCurrencyBtn">تبديل إلى ل.س</button>
-        </div>
-
-        <div style="padding: 9px 0; border-bottom: 1px solid var(--border);">
-          <strong style="display:block; font-size:0.88rem;">سعر صرف الدولار مقابل الليرة السورية (تحديث فوري)</strong>
-          <div style="font-size:0.78rem; color:var(--muted);">يتحدث سعر كل المنتجات والبطاقات والطلبات لحظياً بمجرد التغيير</div>
-          <div class="rate-input-row">
-            <input type="number" step="0.01" min="1" id="usdToSypInput" class="form-control" style="max-width:150px;" />
-            <button type="button" class="btn btn-gold" id="saveRateBtn">تطبيق فوراً</button>
-            <button type="button" class="btn btn-outline" id="resetRateBtn">افتراضي (156)</button>
+          <div class="lang-switch-group">
+            <button type="button" class="btn btn-gold" id="langArBtn">العربية</button>
+            <button type="button" class="btn btn-outline" id="langEnBtn">English</button>
           </div>
         </div>
 
         <div class="settings-row">
           <div>
-            <strong>المظهر الليلي / النهاري</strong>
-            <div style="font-size:0.8rem; color:var(--muted);">تبديل بين الأسود والأبيض</div>
+            <strong id="themeSettingLabel">المظهر الليلي / النهاري</strong>
+            <div id="themeSettingDesc" style="font-size:0.8rem; color:var(--muted);">تبديل بين الأسود والأبيض</div>
           </div>
-          <button class="btn btn-outline" id="modalThemeBtn">🌓</button>
+          <button type="button" class="btn btn-outline" id="modalThemeBtn">🌓</button>
         </div>
 
         <div class="settings-row">
           <div>
-            <strong>مشاركة المتجر</strong>
-            <div style="font-size:0.8rem; color:var(--muted);">إرسال أو نسخ رابط متجر NOON ZOE</div>
+            <strong id="shareSettingLabel">مشاركة المتجر</strong>
+            <div id="shareSettingDesc" style="font-size:0.8rem; color:var(--muted);">إرسال أو نسخ رابط متجر NOON ZOE</div>
           </div>
-          <button class="btn btn-gold" id="shareSiteBtn">مشاركة</button>
+          <button type="button" class="btn btn-gold" id="shareSiteBtn">مشاركة</button>
         </div>
       </div>
 
       <div class="mandatory-alert" style="margin-top:0;">
-        <strong>معلومات المتجر والتوصيل</strong>
-        <div style="font-size:0.84rem;">• المركز في سوريا مع شحن لكافة المحافظات السورية</div>
-        <div style="font-size:0.84rem;">• المتجر مخصص للألبسة (قسم رجالي وقسم نسواني) من أجود الأنواع</div>
-        <div style="font-size:0.84rem;">• رقم استلام الطلبات: 0962564221</div>
+        <strong id="storeInfoTitle">معلومات المتجر والتوصيل</strong>
+        <div id="storeInfoLine1" style="font-size:0.84rem;">• المركز في سوريا مع شحن لكافة المحافظات السورية</div>
+        <div id="storeInfoLine2" style="font-size:0.84rem;">• المتجر مخصص للألبسة (قسم رجالي وقسم نسواني) من أجود الأنواع</div>
+        <div id="storeInfoLine3" style="font-size:0.84rem;">• رقم استلام الطلبات: 0962564221</div>
       </div>
     </div>
   </div>
@@ -1371,10 +1362,10 @@
   <div class="modal-backdrop" id="socialModal">
     <div class="modal-card">
       <div class="modal-top">
-        <h3>حساب NOON ZOE على إنستغرام</h3>
+        <h3 id="socialModalTitle">حساب NOON ZOE على إنستغرام</h3>
         <button class="close-btn" id="closeSocialModal">✕</button>
       </div>
-      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
+      <p id="socialModalDesc" style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
         تابع حسابنا الرسمي للاطلاع على أحدث تشكيلات الألبسة الرجالية والنسائية:
       </p>
       <div class="social-links-grid">
@@ -1383,10 +1374,10 @@
             <div class="social-icon-badge social-ig">📸</div>
             <div>
               <strong style="display:block; font-size:0.96rem;">إنستغرام — Instagram</strong>
-              <span style="font-size:0.78rem; color:var(--muted);">@noon_zoe — تشكيلات الألبسة والعروض</span>
+              <span id="socialCardSub" style="font-size:0.78rem; color:var(--muted);">@noon_zoe — تشكيلات الألبسة والعروض</span>
             </div>
           </div>
-          <span class="btn btn-gold" style="padding:5px 11px; font-size:0.78rem;">زيارة ↗</span>
+          <span class="btn btn-gold" id="socialVisitBtn" style="padding:5px 11px; font-size:0.78rem;">زيارة ↗</span>
         </a>
       </div>
     </div>
@@ -1396,12 +1387,12 @@
   <div class="lightbox-backdrop" id="imageZoomLightbox">
     <div class="lightbox-toolbar">
       <div class="lightbox-controls">
-        <button type="button" class="btn btn-gold" id="zoomInBtn">🔍+ تكبير</button>
-        <button type="button" class="btn btn-outline" id="zoomOutBtn">🔍- تصغير</button>
-        <button type="button" class="btn btn-outline" id="zoomResetBtn">↺ حجم طبيعي</button>
+        <button type="button" class="btn btn-gold" id="zoomInBtn">🔍+ <span id="zoomInText">تكبير</span></button>
+        <button type="button" class="btn btn-outline" id="zoomOutBtn">🔍- <span id="zoomOutText">تصغير</span></button>
+        <button type="button" class="btn btn-outline" id="zoomResetBtn">↺ <span id="zoomResetText">حجم طبيعي</span></button>
       </div>
       <div class="lightbox-controls">
-        <button type="button" class="btn btn-danger" id="closeZoomLightbox">✕ إغلاق</button>
+        <button type="button" class="btn btn-danger" id="closeZoomLightbox">✕ <span id="zoomCloseText">إغلاق</span></button>
       </div>
     </div>
     <div class="lightbox-stage" id="lightboxStage">
@@ -1429,21 +1420,208 @@
     const WHATSAPP_NUMBER = "963962564221";
     const DEFAULT_USD_TO_SYP = 156;
     const CURRENCY_KEY = "noon_zoe_currency";
-    const RATE_KEY = "noon_zoe_usd_to_syp";
-    const LOGO_SRC = "noon.jpg?v=20261213_5";
+    const LANG_KEY = "noon_zoe_lang";
+    const LOGO_SRC = "noon.jpg?v=20261213_6";
 
+    const I18N = {
+      ar: {
+        pageTitle: "NOON ZOE — أناقة، اختيارات مدروسة",
+        splashSub: "أهلاً بك في NOON ZOE — أناقة، اختيارات مدروسة، واختيارك بيصلك وين ما كنت بسوريا",
+        brandTag: "ألبسة مختارة بعناية — سوريا",
+        igBtn: "إنستغرام",
+        settingsBtn: "الإعدادات",
+        tabHome: "الرئيسية",
+        tabProducts: "الألبسة",
+        tabAi: "المساعد الذكي",
+        heroTitle: "NOON ZOE — أناقة واختيارات مدروسة",
+        heroDesc: "متجر متخصص بالألبسة العصرية والكلاسيكية في سوريا. ننتقي قطعنا من أجود الأنواع والأقمشة بعناية فائقة لتمنحك إطلالة متكاملة، راحة في اللبس، وثباتاً يدوم.",
+        heroBrowse: "تصفّح الألبسة الآن",
+        heroAi: "اسأل المساعد الذكي",
+        badge1Title: "🇸🇾 مركزنا في سوريا وشحن لكافة المحافظات",
+        badge1Desc: "ملاحظة هامة: مركزنا الرئيسي في سوريا، ويتوفر شحن وتوصيل لجميع المحافظات السورية أينما كنت.",
+        badge2Title: "🧵 أجود أنواع الألبسة",
+        badge2Desc: "نركز على خامات مريحة ومتينة وتصاميم مدروسة تناسب الذوق الرفيع في مختلف الفصول والمناسبات.",
+        badge3Title: "📦 طلب سريع عبر واتساب",
+        badge3Desc: "اختر القسم (رجالي أو نسواني)، حدد اللون والمقاس والصور، وأرسل طلبك مباشرة إلى الرقم 0962564221.",
+        homeCatsHeading: "أقسام الألبسة",
+        catAll: "الكل",
+        catMen: "قسم رجالي",
+        catWomen: "قسم نسواني",
+        searchPlaceholder: "ابحث عن قطعة ملابس، لون، مقاس، أو خامة...",
+        loadingImg: "جاري تحميل الصور...",
+        multiImgSuffix: "صور",
+        orderNow: "اطلب الآن",
+        emptyProducts: "لا توجد قطع ألبسة مضافة في هذا القسم حالياً.",
+        aiTitle: "✨ مساعد NOON ZOE الذكي",
+        aiSubtitle: "يساعدك في اختيار الألبسة الرجالية أو النسائية حسب ميزانيتك، المقاس، أو اللون.",
+        aiPlaceholder: "اسأل عن قسم رجالي أو نسواني، ميزانيتك، مقاس، أو الشحن في سوريا...",
+        aiSend: "إرسال",
+        aiWelcome: "أهلاً بك في NOON ZOE! 👋\nأنا مساعدك الذكي للألبسة؛ بقدر أساعدك تختار من القسم الرجالي أو النسواني حسب ميزانيتك بالدولار أو الليرة السورية، أو أجاوبك عن الشحن لكل المحافظات في سوريا.",
+        chipMen: "👔 قسم رجالي",
+        chipMenQ: "شو في قطع بالقسم الرجالي؟",
+        chipWomen: "👗 قسم نسواني",
+        chipWomenQ: "شو في قطع بالقسم النسواني؟",
+        chipShipping: "🇸🇾 الشحن في سوريا",
+        chipShippingQ: "وين المركز وهل في شحن لكل المحافظات؟",
+        chipCheapest: "🏷️ أرخص القطع",
+        chipCheapestQ: "شو أرخص الألبسة المتوفرة؟",
+        settingsTitle: "إعدادات المتجر",
+        langLabel: "اللغة / Language",
+        langDesc: "اختر لغة عرض المتجر: العربية أو الإنجليزية",
+        themeLabel: "المظهر الليلي / النهاري",
+        themeDesc: "تبديل بين الأسود والأبيض",
+        shareLabel: "مشاركة المتجر",
+        shareDesc: "إرسال أو نسخ رابط متجر NOON ZOE",
+        shareBtn: "مشاركة",
+        copiedMsg: "تم نسخ رابط متجر NOON ZOE ✓",
+        storeInfoTitle: "معلومات المتجر والتوصيل",
+        storeInfo1: "• المركز في سوريا مع شحن لكافة المحافظات السورية",
+        storeInfo2: "• المتجر مخصص للألبسة (قسم رجالي وقسم نسواني) من أجود الأنواع",
+        storeInfo3: "• رقم استلام الطلبات: 0962564221",
+        socialTitle: "حساب NOON ZOE على إنستغرام",
+        socialDesc: "تابع حسابنا الرسمي للاطلاع على أحدث تشكيلات الألبسة الرجالية والنسائية:",
+        socialSub: "@noon_zoe — تشكيلات الألبسة والعروض",
+        socialVisit: "زيارة ↗",
+        zoomIn: "تكبير",
+        zoomOut: "تصغير",
+        zoomReset: "حجم طبيعي",
+        zoomClose: "إغلاق",
+        zoomBadge: "🔍 اضغط للتكبير",
+        priceLabel: "السعر",
+        switchCurrBtn: "💱 تبديل العملة",
+        detailsHeading: "التفاصيل والخامة:",
+        defaultDetails: "ألبسة مختارة بعناية من أجود الخامات.",
+        catField: "القسم",
+        colorsField: "الألوان المتوفرة",
+        colorsFallback: "حسب المتوفر",
+        sizesField: "المقاسات",
+        sizesFallback: "غير محدد",
+        deliveryField: "التوصيل",
+        deliveryValue: "شحن لكافة المحافظات في سوريا",
+        chooseColorLabel: "اختر اللون المطلوب (إجباري) *",
+        defaultColorChip: "افتراضي",
+        chooseSizeLabel: "اختر المقاس المطلوب *",
+        fullNameLabel: "الاسم الكامل *",
+        fullNamePh: "اكتب اسمك",
+        addressLabel: "المحافظة ورقم الهاتف / العنوان *",
+        addressPh: "المحافظة، العنوان، ورقم التواصل",
+        deliveryAlertTitle: "🇸🇾 تنويه التوصيل في سوريا",
+        deliveryAlertBody: "المركز في سوريا — يوجد شحن وتوصيل لجميع المحافظات السورية. سيتم إرسال طلبك مباشرة إلى الرقم 0962564221.",
+        confirmOrderBtn: "تأكيد وإرسال الطلب عبر واتساب",
+        errColor: "يرجى اختيار اللون المطلوب أولاً.",
+        errSize: "يرجى اختيار المقاس المطلوب أولاً.",
+        errInfo: "يرجى إدخال الاسم والمحافظة / العنوان ورقم الهاتف.",
+        sypUnit: "ل.س",
+        usdUnit: "$"
+      },
+      en: {
+        pageTitle: "NOON ZOE — Elegance & Curated Choices",
+        splashSub: "Welcome to NOON ZOE — Elegance, curated choices, delivered anywhere in Syria",
+        brandTag: "Curated Apparel — Syria",
+        igBtn: "Instagram",
+        settingsBtn: "Settings",
+        tabHome: "Home",
+        tabProducts: "Apparel",
+        tabAi: "AI Assistant",
+        heroTitle: "NOON ZOE — Elegance & Curated Choices",
+        heroDesc: "A store specialized in modern and classic apparel in Syria. We select our pieces from fine fabrics with great care for a complete look, comfort, and lasting quality.",
+        heroBrowse: "Browse Apparel Now",
+        heroAi: "Ask AI Assistant",
+        badge1Title: "🇸🇾 Based in Syria & Shipping to All Governorates",
+        badge1Desc: "Important note: Our main hub is in Syria, with shipping and delivery available to all Syrian governorates.",
+        badge2Title: "🧵 Finest Quality Apparel",
+        badge2Desc: "We focus on comfortable, durable fabrics and thoughtful designs suited for every season and occasion.",
+        badge3Title: "📦 Fast WhatsApp Ordering",
+        badge3Desc: "Pick a section (Men or Women), choose color, size, and view photos, then send your order directly to 0962564221.",
+        homeCatsHeading: "Apparel Sections",
+        catAll: "All",
+        catMen: "Men's Section",
+        catWomen: "Women's Section",
+        searchPlaceholder: "Search by item, color, size, or fabric...",
+        loadingImg: "Loading images...",
+        multiImgSuffix: "photos",
+        orderNow: "Order Now",
+        emptyProducts: "No apparel items are listed in this section yet.",
+        aiTitle: "✨ NOON ZOE Smart Assistant",
+        aiSubtitle: "Helps you choose men's or women's apparel by budget, size, or color.",
+        aiPlaceholder: "Ask about Men or Women, budget, size, or shipping in Syria...",
+        aiSend: "Send",
+        aiWelcome: "Welcome to NOON ZOE! 👋\nI'm your apparel assistant; I can help you pick from Men's or Women's sections by budget, or answer questions about shipping across Syria.",
+        chipMen: "👔 Men's Section",
+        chipMenQ: "What items are in the men's section?",
+        chipWomen: "👗 Women's Section",
+        chipWomenQ: "What items are in the women's section?",
+        chipShipping: "🇸🇾 Shipping in Syria",
+        chipShippingQ: "Where are you located and do you ship to all governorates?",
+        chipCheapest: "🏷️ Lowest Prices",
+        chipCheapestQ: "What are the lowest priced items?",
+        settingsTitle: "Store Settings",
+        langLabel: "Language / اللغة",
+        langDesc: "Choose store display language: Arabic or English",
+        themeLabel: "Dark / Light Mode",
+        themeDesc: "Switch between dark and light theme",
+        shareLabel: "Share Store",
+        shareDesc: "Copy or share the NOON ZOE store link",
+        shareBtn: "Share",
+        copiedMsg: "NOON ZOE store link copied ✓",
+        storeInfoTitle: "Store & Delivery Info",
+        storeInfo1: "• Based in Syria with shipping to all Syrian governorates",
+        storeInfo2: "• Specialized apparel store (Men's & Women's sections) with fine quality",
+        storeInfo3: "• Orders WhatsApp number: 0962564221",
+        socialTitle: "NOON ZOE on Instagram",
+        socialDesc: "Follow our official account for the latest men's and women's apparel collections:",
+        socialSub: "@noon_zoe — Apparel collections & offers",
+        socialVisit: "Visit ↗",
+        zoomIn: "Zoom In",
+        zoomOut: "Zoom Out",
+        zoomReset: "Reset",
+        zoomClose: "Close",
+        zoomBadge: "🔍 Tap to zoom",
+        priceLabel: "Price",
+        switchCurrBtn: "💱 Switch Currency",
+        detailsHeading: "Details & Fabric:",
+        defaultDetails: "Carefully selected apparel made from fine fabrics.",
+        catField: "Section",
+        colorsField: "Available Colors",
+        colorsFallback: "As available",
+        sizesField: "Sizes",
+        sizesFallback: "Not specified",
+        deliveryField: "Delivery",
+        deliveryValue: "Shipping to all governorates in Syria",
+        chooseColorLabel: "Select required color (Mandatory) *",
+        defaultColorChip: "Default",
+        chooseSizeLabel: "Select required size *",
+        fullNameLabel: "Full Name *",
+        fullNamePh: "Enter your name",
+        addressLabel: "Governorate, Phone / Address *",
+        addressPh: "Governorate, address, and contact number",
+        deliveryAlertTitle: "🇸🇾 Delivery Notice in Syria",
+        deliveryAlertBody: "Based in Syria — shipping and delivery available to all Syrian governorates. Your order will be sent directly to 0962564221.",
+        confirmOrderBtn: "Confirm & Send Order via WhatsApp",
+        errColor: "Please select a color first.",
+        errSize: "Please select a size first.",
+        errInfo: "Please enter your name and governorate / address and phone number.",
+        sypUnit: "SYP",
+        usdUnit: "$"
+      }
+    };
+
+    let currentLang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar";
     let currentCurrency = localStorage.getItem(CURRENCY_KEY) === "SYP" ? "SYP" : "USD";
-    let usdToSypRate = (() => {
-      const saved = parseFloat(localStorage.getItem(RATE_KEY));
-      return (!isNaN(saved) && saved > 0) ? saved : DEFAULT_USD_TO_SYP;
-    })();
+    const usdToSypRate = DEFAULT_USD_TO_SYP;
 
-    const CATEGORIES = [
-      "الكل",
-      "قسم رجالي",
-      "قسم نسواني"
-    ];
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
+    }
 
+    function localizeCategoryLabel(cat) {
+      if (cat === "الكل") return t("catAll");
+      if (cat === "قسم رجالي") return t("catMen");
+      if (cat === "قسم نسواني") return t("catWomen");
+      return cat;
+    }
+
+    const CATEGORIES = ["الكل", "قسم رجالي", "قسم نسواني"];
     const CAT_ICONS = {
       "قسم رجالي": "👔",
       "قسم نسواني": "👗"
@@ -1625,34 +1803,24 @@
       const num = Number(usdVal) || 0;
       if (currentCurrency === "SYP") {
         const sypVal = Math.round(num * usdToSypRate);
-        return `${sypVal.toLocaleString("en-US")} ل.س`;
+        return `${sypVal.toLocaleString("en-US")} ${t("sypUnit")}`;
       }
       const formatted = num % 1 === 0
         ? num.toLocaleString("en-US")
         : num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      return `$${formatted}`;
+      return `${t("usdUnit")}${formatted}`;
     }
 
     function syncCurrencyUI() {
       const badgeEl = document.getElementById("currencyBadgeText");
       const prodTextEl = document.getElementById("productsCurrencyText");
-      const descEl = document.getElementById("currentCurrencyDesc");
-      const settingsBtnEl = document.getElementById("settingsCurrencyBtn");
-      const rateInputEl = document.getElementById("usdToSypInput");
 
       if (currentCurrency === "SYP") {
-        if (badgeEl) badgeEl.textContent = "ل.س (SYP)";
-        if (prodTextEl) prodTextEl.textContent = "ل.س ← $";
-        if (descEl) descEl.textContent = `الحالية: ليرة سورية (1$ = ${usdToSypRate} ل.س)`;
-        if (settingsBtnEl) settingsBtnEl.textContent = "تبديل إلى دولار ($)";
+        if (badgeEl) badgeEl.textContent = currentLang === "en" ? "SYP" : "ل.س (SYP)";
+        if (prodTextEl) prodTextEl.textContent = currentLang === "en" ? "SYP ← $" : "ل.س ← $";
       } else {
         if (badgeEl) badgeEl.textContent = "USD ($)";
-        if (prodTextEl) prodTextEl.textContent = "$ ← ل.س";
-        if (descEl) descEl.textContent = `الحالية: دولار أمريكي (1$ = ${usdToSypRate} ل.س)`;
-        if (settingsBtnEl) settingsBtnEl.textContent = "تبديل إلى ل.س";
-      }
-      if (rateInputEl && document.activeElement !== rateInputEl) {
-        rateInputEl.value = String(usdToSypRate);
+        if (prodTextEl) prodTextEl.textContent = currentLang === "en" ? "$ ← SYP" : "$ ← ل.س";
       }
     }
 
@@ -1676,35 +1844,90 @@
 
     document.getElementById("headerCurrencyBtn").addEventListener("click", toggleCurrency);
     document.getElementById("productsCurrencyBtn").addEventListener("click", toggleCurrency);
-    document.getElementById("settingsCurrencyBtn").addEventListener("click", toggleCurrency);
 
-    function applyNewExchangeRate(newVal) {
-      const parsed = parseFloat(normalizeDigits(String(newVal)));
-      if (isNaN(parsed) || parsed <= 0) {
-        alert("يرجى إدخال سعر صرف صحيح أكبر من صفر.");
-        return;
+    function applyLanguage(lang) {
+      currentLang = lang === "en" ? "en" : "ar";
+      localStorage.setItem(LANG_KEY, currentLang);
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "en" ? "ltr" : "rtl";
+      document.title = t("pageTitle");
+
+      const langArBtn = document.getElementById("langArBtn");
+      const langEnBtn = document.getElementById("langEnBtn");
+      if (langArBtn && langEnBtn) {
+        langArBtn.className = `btn ${currentLang === "ar" ? "btn-gold" : "btn-outline"}`;
+        langEnBtn.className = `btn ${currentLang === "en" ? "btn-gold" : "btn-outline"}`;
       }
-      usdToSypRate = parsed;
-      localStorage.setItem(RATE_KEY, String(usdToSypRate));
-      refreshPricesEverywhere();
+
+      document.getElementById("splashSubText").textContent = t("splashSub");
+      document.getElementById("headerBrandTag").textContent = t("brandTag");
+      document.getElementById("headerIgText").textContent = t("igBtn");
+      document.getElementById("headerSettingsText").textContent = t("settingsBtn");
+      document.getElementById("tabHomeText").textContent = t("tabHome");
+      document.getElementById("tabProductsText").textContent = t("tabProducts");
+      document.getElementById("tabAiText").textContent = t("tabAi");
+
+      document.getElementById("heroTitle").textContent = t("heroTitle");
+      document.getElementById("heroDesc").textContent = t("heroDesc");
+      document.getElementById("heroBrowseText").textContent = t("heroBrowse");
+      document.getElementById("heroAiText").textContent = t("heroAi");
+
+      document.getElementById("badge1Title").textContent = t("badge1Title");
+      document.getElementById("badge1Desc").textContent = t("badge1Desc");
+      document.getElementById("badge2Title").textContent = t("badge2Title");
+      document.getElementById("badge2Desc").textContent = t("badge2Desc");
+      document.getElementById("badge3Title").textContent = t("badge3Title");
+      document.getElementById("badge3Desc").textContent = t("badge3Desc");
+      document.getElementById("homeCatsHeading").textContent = t("homeCatsHeading");
+
+      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+      document.getElementById("aiTitle").textContent = t("aiTitle");
+      document.getElementById("aiSubtitle").textContent = t("aiSubtitle");
+      document.getElementById("aiInput").placeholder = t("aiPlaceholder");
+      document.getElementById("aiSendBtn").textContent = t("aiSend");
+
+      document.getElementById("settingsModalTitle").textContent = t("settingsTitle");
+      document.getElementById("langSettingLabel").textContent = t("langLabel");
+      document.getElementById("langSettingDesc").textContent = t("langDesc");
+      document.getElementById("themeSettingLabel").textContent = t("themeLabel");
+      document.getElementById("themeSettingDesc").textContent = t("themeDesc");
+      document.getElementById("shareSettingLabel").textContent = t("shareLabel");
+      document.getElementById("shareSettingDesc").textContent = t("shareDesc");
+      document.getElementById("shareSiteBtn").textContent = t("shareBtn");
+      document.getElementById("storeInfoTitle").textContent = t("storeInfoTitle");
+      document.getElementById("storeInfoLine1").textContent = t("storeInfo1");
+      document.getElementById("storeInfoLine2").textContent = t("storeInfo2");
+      document.getElementById("storeInfoLine3").textContent = t("storeInfo3");
+
+      document.getElementById("socialModalTitle").textContent = t("socialTitle");
+      document.getElementById("socialModalDesc").textContent = t("socialDesc");
+      document.getElementById("socialCardSub").textContent = t("socialSub");
+      document.getElementById("socialVisitBtn").textContent = t("socialVisit");
+
+      document.getElementById("zoomInText").textContent = t("zoomIn");
+      document.getElementById("zoomOutText").textContent = t("zoomOut");
+      document.getElementById("zoomResetText").textContent = t("zoomReset");
+      document.getElementById("zoomCloseText").textContent = t("zoomClose");
+
+      syncCurrencyUI();
+      renderHomeCategories();
+      renderCategories();
+      renderProducts();
+      renderQuickPrompts();
+      resetWelcomeMessage();
+
+      if (orderModal.classList.contains("open") && activeModalProduct) {
+        if (activeModalMode === "order") {
+          renderOrderFormInModal(activeModalProduct);
+        } else if (activeModalMode === "details") {
+          renderProductDetailsContent(activeModalProduct);
+        }
+      }
     }
 
-    document.getElementById("saveRateBtn").addEventListener("click", () => {
-      applyNewExchangeRate(document.getElementById("usdToSypInput").value);
-    });
-
-    document.getElementById("usdToSypInput").addEventListener("input", (e) => {
-      const parsed = parseFloat(normalizeDigits(e.target.value));
-      if (!isNaN(parsed) && parsed > 0) {
-        usdToSypRate = parsed;
-        localStorage.setItem(RATE_KEY, String(usdToSypRate));
-        refreshPricesEverywhere();
-      }
-    });
-
-    document.getElementById("resetRateBtn").addEventListener("click", () => {
-      applyNewExchangeRate(DEFAULT_USD_TO_SYP);
-    });
+    document.getElementById("langArBtn").addEventListener("click", () => applyLanguage("ar"));
+    document.getElementById("langEnBtn").addEventListener("click", () => applyLanguage("en"));
 
     function refreshBrandLogos() {
       document.querySelectorAll("img[src^='noon.jpg']").forEach(img => {
@@ -1714,12 +1937,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       refreshBrandLogos();
-      syncCurrencyUI();
-      renderHomeCategories();
-      renderCategories();
-      renderProducts();
-      renderQuickPrompts();
-      resetWelcomeMessage();
+      applyLanguage(currentLang);
       applyUrlNavParams();
       setTimeout(() => {
         const splash = document.getElementById("splash");
@@ -1764,7 +1982,6 @@
     }
 
     document.getElementById("openSettingsBtn").addEventListener("click", () => {
-      syncCurrencyUI();
       openModalWithHistory(settingsModal, "settingsModal");
     });
     document.getElementById("closeSettingsModal").addEventListener("click", () => closeModalWithHistory(settingsModal, "settingsModal"));
@@ -1792,7 +2009,7 @@
         } catch (_) {}
       }
       navigator.clipboard?.writeText(shareUrl);
-      alert("تم نسخ رابط متجر NOON ZOE ✓");
+      alert(t("copiedMsg"));
     });
 
     const categoriesBar = document.getElementById("categoriesBar");
@@ -1805,7 +2022,7 @@
         card.className = "home-cat-card";
         card.innerHTML = `
           <span class="home-cat-icon">${CAT_ICONS[cat] || "👔"}</span>
-          <div class="home-cat-name">${cat}</div>
+          <div class="home-cat-name">${localizeCategoryLabel(cat)}</div>
         `;
         card.addEventListener("click", () => {
           selectedCategory = cat;
@@ -1822,7 +2039,7 @@
       CATEGORIES.forEach(cat => {
         const btn = document.createElement("button");
         btn.className = `cat-pill ${selectedCategory === cat ? "active" : ""}`;
-        btn.textContent = cat;
+        btn.textContent = localizeCategoryLabel(cat);
         btn.addEventListener("click", () => {
           selectedCategory = cat;
           renderCategories();
@@ -1841,6 +2058,7 @@
 
     function attachImageLoadingIndicator(boxEl, imgEl, fallbackUrl = LOGO_SRC) {
       if (!boxEl || !imgEl) return;
+      boxEl.setAttribute("data-loading-text", t("loadingImg"));
       const finish = () => boxEl.classList.remove("is-loading");
       if (imgEl.complete && imgEl.naturalWidth > 0) {
         finish();
@@ -1867,7 +2085,7 @@
       });
 
       if (!filtered.length) {
-        productsGrid.innerHTML = `<div class="empty-state">لا توجد قطع ألبسة مضافة في هذا القسم حالياً.</div>`;
+        productsGrid.innerHTML = `<div class="empty-state">${t("emptyProducts")}</div>`;
         return;
       }
 
@@ -1880,18 +2098,18 @@
 
         card.innerHTML = `
           <div>
-            <div class="product-img-box is-loading" title="اضغط لعرض التفاصيل والصور">
-              ${imgs.length > 1 ? `<span class="multi-img-badge">${imgs.length} صور</span>` : ""}
+            <div class="product-img-box is-loading" data-loading-text="${t("loadingImg")}">
+              ${imgs.length > 1 ? `<span class="multi-img-badge">${imgs.length} ${t("multiImgSuffix")}</span>` : ""}
               <img alt="${product.name}" class="product-img" loading="lazy" decoding="async">
             </div>
             <div class="product-body">
-              <span class="product-cat">${product.category}</span>
+              <span class="product-cat">${localizeCategoryLabel(product.category)}</span>
               <h3 class="product-title">${product.name}</h3>
               <div class="product-price">${formatPrice(product.price)}</div>
             </div>
           </div>
           <div class="product-actions">
-            <button type="button" class="btn btn-gold" data-order-id="${product.id}">اطلب الآن</button>
+            <button type="button" class="btn btn-gold" data-order-id="${product.id}">${t("orderNow")}</button>
           </div>
         `;
 
@@ -1945,7 +2163,7 @@
       const thumbsHtml = imgs.length > 1 ? `
         <div class="thumbs-strip" id="${thumbsId}">
           ${imgs.map((u, idx) => `
-            <button type="button" class="thumb-item ${idx === 0 ? "active" : ""}" data-thumb-idx="${idx}" title="صورة ${idx + 1}">
+            <button type="button" class="thumb-item ${idx === 0 ? "active" : ""}" data-thumb-idx="${idx}">
               <img src="${u}" alt="${productName} - ${idx + 1}" onerror="this.src='${LOGO_SRC}'">
             </button>
           `).join("")}
@@ -1953,9 +2171,9 @@
       ` : "";
 
       return `
-        <div class="product-img-box is-loading zoomable-img-wrap" id="${mainBoxId}" style="border-radius:12px; margin-bottom:10px;" title="اضغط لتكبير الصورة">
+        <div class="product-img-box is-loading zoomable-img-wrap" id="${mainBoxId}" data-loading-text="${t("loadingImg")}" style="border-radius:12px; margin-bottom:10px;">
           <img alt="${productName}" class="product-img">
-          <span class="zoom-hint-badge">🔍 اضغط للتكبير</span>
+          <span class="zoom-hint-badge">${t("zoomBadge")}</span>
         </div>
         ${thumbsHtml}
       `;
@@ -1997,33 +2215,33 @@
       activeModalProduct = product;
       activeModalMode = "details";
       modalProductTitle.textContent = product.name;
-      const colors = (product.colors || []).join("، ") || "حسب المتوفر";
-      const sizes = (product.sizes && product.sizes.length) ? product.sizes.join("، ") : "غير محدد";
+      const colors = (product.colors && product.colors.length) ? product.colors.join("، ") : t("colorsFallback");
+      const sizes = (product.sizes && product.sizes.length) ? product.sizes.join("، ") : t("sizesFallback");
       const detailsText = product.description && product.description.trim()
         ? product.description.trim()
-        : "ألبسة مختارة بعناية من أجود الخامات.";
+        : t("defaultDetails");
       const imgs = getProductImages(product);
 
       modalProductBody.innerHTML = `
         ${buildGalleryHtml(imgs, "detailsGalleryBox", "detailsThumbs", product.name)}
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <div style="font-size:1.08rem; font-weight:800; color:var(--gold);">السعر: ${formatPrice(product.price)}</div>
-          <button type="button" class="currency-toggle-btn" id="modalCurrencyToggle">💱 تبديل العملة</button>
+          <div style="font-size:1.08rem; font-weight:800; color:var(--gold);">${t("priceLabel")}: ${formatPrice(product.price)}</div>
+          <button type="button" class="currency-toggle-btn" id="modalCurrencyToggle">${t("switchCurrBtn")}</button>
         </div>
 
         <div class="detail-box">
-          <strong style="color:var(--gold); display:block; margin-bottom:4px;">التفاصيل والخامة:</strong>
+          <strong style="color:var(--gold); display:block; margin-bottom:4px;">${t("detailsHeading")}</strong>
           ${detailsText}
         </div>
 
         <div style="font-size:0.86rem; color:var(--muted); margin-bottom:14px; display:flex; flex-direction:column; gap:4px;">
-          <div>• القسم: <strong style="color:var(--text);">${product.category}</strong></div>
-          <div>• الألوان المتوفرة: <strong style="color:var(--text);">${colors}</strong></div>
-          <div>• المقاسات: <strong style="color:var(--text);">${sizes}</strong></div>
-          <div>• التوصيل: <strong style="color:var(--text);">شحن لكافة المحافظات في سوريا</strong></div>
+          <div>• ${t("catField")}: <strong style="color:var(--text);">${localizeCategoryLabel(product.category)}</strong></div>
+          <div>• ${t("colorsField")}: <strong style="color:var(--text);">${colors}</strong></div>
+          <div>• ${t("sizesField")}: <strong style="color:var(--text);">${sizes}</strong></div>
+          <div>• ${t("deliveryField")}: <strong style="color:var(--text);">${t("deliveryValue")}</strong></div>
         </div>
 
-        <button type="button" class="btn btn-gold" style="width:100%;" id="detailsOrderNowBtn">اطلب الآن</button>
+        <button type="button" class="btn btn-gold" style="width:100%;" id="detailsOrderNowBtn">${t("orderNow")}</button>
       `;
 
       bindGalleryEvents(modalProductBody, imgs, "detailsGalleryBox", "detailsThumbs", product.name);
@@ -2043,7 +2261,7 @@
       activeModalProduct = product;
       activeModalMode = "order";
       modalProductTitle.textContent = product.name;
-      const colors = (product.colors && product.colors.length) ? product.colors : ["افتراضي"];
+      const colors = (product.colors && product.colors.length) ? product.colors : [t("defaultColorChip")];
       const sizes = product.sizes || [];
       let chosenColor = "";
       let chosenSize = sizes.length === 1 ? sizes[0] : "";
@@ -2053,12 +2271,12 @@
         ${buildGalleryHtml(imgs, "orderGalleryBox", "orderThumbs", product.name)}
         <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">${product.description || ""}</p>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-          <div style="font-size:1.05rem; font-weight:800; color:var(--gold);">السعر: ${formatPrice(product.price)}</div>
-          <button type="button" class="currency-toggle-btn" id="orderCurrencyToggle">💱 تبديل العملة</button>
+          <div style="font-size:1.05rem; font-weight:800; color:var(--gold);">${t("priceLabel")}: ${formatPrice(product.price)}</div>
+          <button type="button" class="currency-toggle-btn" id="orderCurrencyToggle">${t("switchCurrBtn")}</button>
         </div>
 
         <div class="form-group">
-          <label>اختر اللون المطلوب (إجباري) *</label>
+          <label>${t("chooseColorLabel")}</label>
           <div class="option-chips" id="orderColorChips">
             ${colors.map(c => `<button type="button" class="opt-btn" data-val="${c}">${c}</button>`).join("")}
           </div>
@@ -2066,7 +2284,7 @@
 
         ${sizes.length ? `
           <div class="form-group">
-            <label>اختر المقاس المطلوب *</label>
+            <label>${t("chooseSizeLabel")}</label>
             <div class="option-chips" id="orderSizeChips">
               ${sizes.map(s => `<button type="button" class="opt-btn ${chosenSize === s ? "selected" : ""}" data-val="${s}">${s}</button>`).join("")}
             </div>
@@ -2074,22 +2292,22 @@
         ` : ""}
 
         <div class="form-group">
-          <label>الاسم الكامل *</label>
-          <input type="text" id="custName" class="form-control" placeholder="اكتب اسمك" />
+          <label>${t("fullNameLabel")}</label>
+          <input type="text" id="custName" class="form-control" placeholder="${t("fullNamePh")}" />
         </div>
 
         <div class="form-group">
-          <label>المحافظة ورقم الهاتف / العنوان *</label>
-          <input type="text" id="custInfo" class="form-control" placeholder="المحافظة، العنوان، ورقم التواصل" />
+          <label>${t("addressLabel")}</label>
+          <input type="text" id="custInfo" class="form-control" placeholder="${t("addressPh")}" />
         </div>
 
         <div class="mandatory-alert">
-          <strong>🇸🇾 تنويه التوصيل في سوريا</strong>
-          <span>المركز في سوريا — يوجد شحن وتوصيل لجميع المحافظات السورية. سيتم إرسال طلبك مباشرة إلى الرقم 0962564221.</span>
+          <strong>${t("deliveryAlertTitle")}</strong>
+          <span>${t("deliveryAlertBody")}</span>
         </div>
 
         <p id="orderError" style="color:var(--danger); font-size:0.84rem; margin-bottom:8px;"></p>
-        <button type="button" class="btn btn-gold" style="width:100%;" id="confirmOrderBtn">تأكيد وإرسال الطلب عبر واتساب</button>
+        <button type="button" class="btn btn-gold" style="width:100%;" id="confirmOrderBtn">${t("confirmOrderBtn")}</button>
       `;
 
       bindGalleryEvents(modalProductBody, imgs, "orderGalleryBox", "orderThumbs", product.name);
@@ -2117,20 +2335,29 @@
         const errEl = document.getElementById("orderError");
 
         if (!chosenColor) {
-          errEl.textContent = "يرجى اختيار اللون المطلوب أولاً.";
+          errEl.textContent = t("errColor");
           return;
         }
         if (sizes.length && !chosenSize) {
-          errEl.textContent = "يرجى اختيار المقاس المطلوب أولاً.";
+          errEl.textContent = t("errSize");
           return;
         }
         if (!name || !info) {
-          errEl.textContent = "يرجى إدخال الاسم والمحافظة / العنوان ورقم الهاتف.";
+          errEl.textContent = t("errInfo");
           return;
         }
 
         errEl.textContent = "";
-        const msg =
+        const msg = currentLang === "en"
+`Hello NOON ZOE, I would like to order an apparel item:
+• Item: ${product.name}
+• Section: ${localizeCategoryLabel(product.category)}
+• Price: ${formatPrice(product.price)}
+• Color: ${chosenColor}${chosenSize ? `\n• Size: ${chosenSize}` : ""}
+• Name: ${name}
+• Governorate / Address & Phone: ${info}
+• Based in Syria — Shipping to all governorates`
+        :
 `مرحباً NOON ZOE، أود طلب قطعة ألبسة:
 • المنتج: ${product.name}
 • القسم: ${product.category}
@@ -2155,17 +2382,21 @@
     const quickPromptsBar = document.getElementById("quickPromptsBar");
 
     function resetWelcomeMessage() {
-      if (aiChatBox && aiChatBox.children.length === 0) {
-        appendChatMsg("أهلاً بك في NOON ZOE! 👋\nأنا مساعدك الذكي للألبسة؛ بقدر أساعدك تختار من القسم الرجالي أو النسواني حسب ميزانيتك بالدولار أو الليرة السورية، أو أجاوبك عن الشحن لكل المحافظات في سوريا.", "bot");
+      if (!aiChatBox) return;
+      const firstBot = aiChatBox.querySelector(".msg-bot");
+      if (!aiChatBox.children.length) {
+        appendChatMsg(t("aiWelcome"), "bot");
+      } else if (firstBot && aiChatBox.children.length === 1) {
+        firstBot.textContent = t("aiWelcome");
       }
     }
 
     function renderQuickPrompts() {
       const prompts = [
-        { label: "👔 قسم رجالي", q: "شو في قطع بالقسم الرجالي؟" },
-        { label: "👗 قسم نسواني", q: "شو في قطع بالقسم النسواني؟" },
-        { label: "🇸🇾 الشحن في سوريا", q: "وين المركز وهل في شحن لكل المحافظات؟" },
-        { label: "🏷️ أرخص القطع", q: "شو أرخص الألبسة المتوفرة؟" }
+        { label: t("chipMen"), q: t("chipMenQ") },
+        { label: t("chipWomen"), q: t("chipWomenQ") },
+        { label: t("chipShipping"), q: t("chipShippingQ") },
+        { label: t("chipCheapest"), q: t("chipCheapestQ") }
       ];
       quickPromptsBar.innerHTML = "";
       prompts.forEach(item => {
@@ -2209,36 +2440,50 @@
       const raw = userText.trim();
       const q = normalizeDigits(raw).toLowerCase();
 
-      if (q.includes("سوريا") || q.includes("محافظ") || q.includes("شحن") || q.includes("توصيل") || q.includes("مركز")) {
-        return `المركز الرئيسي لمتجر NOON ZOE في سوريا 🇸🇾، ويتوفر شحن وتوصيل لجميع المحافظات السورية.\nعند الطلب يتم إرسال التفاصيل مباشرة إلى الرقم 0962564221.`;
+      if (q.includes("سوريا") || q.includes("محافظ") || q.includes("شحن") || q.includes("توصيل") || q.includes("مركز") || q.includes("syria") || q.includes("ship") || q.includes("deliver") || q.includes("governorate")) {
+        return currentLang === "en"
+          ? "NOON ZOE's main hub is in Syria 🇸🇾, with shipping and delivery to all Syrian governorates.\nOrders are sent directly to 0962564221."
+          : "المركز الرئيسي لمتجر NOON ZOE في سوريا 🇸🇾، ويتوفر شحن وتوصيل لجميع المحافظات السورية.\nعند الطلب يتم إرسال التفاصيل مباشرة إلى الرقم 0962564221.";
       }
 
-      if (q.includes("رجالي") || q.includes("شبابي") || q.includes("رجال")) {
+      if (q.includes("رجالي") || q.includes("شبابي") || q.includes("رجال") || q.includes("men") || q.includes("man")) {
         const menItems = allProducts.filter(p => p.category === "قسم رجالي");
-        if (!menItems.length) return "لا توجد قطع مضافة حالياً في القسم الرجالي.";
-        return "القطع المتوفرة في القسم الرجالي:\n\n" + menItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} — ${formatPrice(p.price)}`).join("\n");
+        if (!menItems.length) {
+          return currentLang === "en" ? "No items are currently listed in the Men's section." : "لا توجد قطع مضافة حالياً في القسم الرجالي.";
+        }
+        const heading = currentLang === "en" ? "Items in Men's section:\n\n" : "القطع المتوفرة في القسم الرجالي:\n\n";
+        return heading + menItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} — ${formatPrice(p.price)}`).join("\n");
       }
 
-      if (q.includes("نسواني") || q.includes("صبايا") || q.includes("نساء")) {
+      if (q.includes("نسواني") || q.includes("صبايا") || q.includes("نساء") || q.includes("women") || q.includes("woman")) {
         const womenItems = allProducts.filter(p => p.category === "قسم نسواني");
-        if (!womenItems.length) return "لا توجد قطع مضافة حالياً في القسم النسواني.";
-        return "القطع المتوفرة في القسم النسواني:\n\n" + womenItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} — ${formatPrice(p.price)}`).join("\n");
+        if (!womenItems.length) {
+          return currentLang === "en" ? "No items are currently listed in the Women's section." : "لا توجد قطع مضافة حالياً في القسم النسواني.";
+        }
+        const heading = currentLang === "en" ? "Items in Women's section:\n\n" : "القطع المتوفرة في القسم النسواني:\n\n";
+        return heading + womenItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} — ${formatPrice(p.price)}`).join("\n");
       }
 
       const budgetMatch = q.match(/(\d+(?:\.\d+)?)/);
-      if (budgetMatch && (q.includes("ميزان") || q.includes("سعر") || q.includes("تحت") || q.includes("اقل") || q.includes("أقل") || q.includes("$") || q.includes("دولار") || q.includes("ليرة") || q.includes("ل.س"))) {
+      if (budgetMatch && (q.includes("ميزان") || q.includes("سعر") || q.includes("تحت") || q.includes("اقل") || q.includes("أقل") || q.includes("$") || q.includes("دولار") || q.includes("ليرة") || q.includes("ل.س") || q.includes("budget") || q.includes("under") || q.includes("price"))) {
         const enteredNum = parseFloat(budgetMatch[1]);
-        const isSypQuery = q.includes("ليرة") || q.includes("ل.س") || q.includes("سوري");
+        const isSypQuery = q.includes("ليرة") || q.includes("ل.س") || q.includes("سوري") || q.includes("syp");
         const maxUsdBudget = isSypQuery ? (enteredNum / usdToSypRate) : enteredNum;
         const within = allProducts.filter(p => Number(p.price) <= maxUsdBudget);
-        if (!within.length) return `ما في قطع حالياً ضمن هذه الميزانية.`;
-        return `قطع مناسبة لميزانيتك:\n\n` + within.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${p.category}) — ${formatPrice(p.price)}`).join("\n");
+        if (!within.length) {
+          return currentLang === "en" ? "No items match this budget right now." : "ما في قطع حالياً ضمن هذه الميزانية.";
+        }
+        const heading = currentLang === "en" ? "Items matching your budget:\n\n" : "قطع مناسبة لميزانيتك:\n\n";
+        return heading + within.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${localizeCategoryLabel(p.category)}) — ${formatPrice(p.price)}`).join("\n");
       }
 
-      if (q.includes("ارخص") || q.includes("أرخص")) {
-        if (!allProducts.length) return "لا توجد منتجات مضافة حالياً.";
+      if (q.includes("ارخص") || q.includes("أرخص") || q.includes("cheap") || q.includes("lowest")) {
+        if (!allProducts.length) {
+          return currentLang === "en" ? "No products available yet." : "لا توجد منتجات مضافة حالياً.";
+        }
         const sorted = [...allProducts].sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
-        return "أرخص القطع المتوفرة حالياً:\n\n" + sorted.slice(0, 4).map((p, i) => `${i + 1}. ${p.name} (${p.category}) — ${formatPrice(p.price)}`).join("\n");
+        const heading = currentLang === "en" ? "Lowest priced items:\n\n" : "أرخص القطع المتوفرة حالياً:\n\n";
+        return heading + sorted.slice(0, 4).map((p, i) => `${i + 1}. ${p.name} (${localizeCategoryLabel(p.category)}) — ${formatPrice(p.price)}`).join("\n");
       }
 
       const matched = allProducts.filter(p =>
@@ -2246,10 +2491,13 @@
       );
 
       if (matched.length) {
-        return "إليك القطع المطابقة لبحثك:\n\n" + matched.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${p.category}) — ${formatPrice(p.price)}`).join("\n");
+        const heading = currentLang === "en" ? "Matching items:\n\n" : "إليك القطع المطابقة لبحثك:\n\n";
+        return heading + matched.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${localizeCategoryLabel(p.category)}) — ${formatPrice(p.price)}`).join("\n");
       }
 
-      return `متجر NOON ZOE مختص بالألبسة (قسم رجالي وقسم نسواني) من أجود الأنواع، ومركزه في سوريا مع شحن لكافة المحافظات.\nاكتب "قسم رجالي" أو "قسم نسواني" أو حدد ميزانيتك لأرشّح لك القطع المناسبة.`;
+      return currentLang === "en"
+        ? 'NOON ZOE offers curated apparel (Men\'s & Women\'s sections) based in Syria with shipping to all governorates.\nType "Men", "Women", or enter your budget for recommendations.'
+        : 'متجر NOON ZOE مختص بالألبسة (قسم رجالي وقسم نسواني) من أجود الأنواع، ومركزه في سوريا مع شحن لكافة المحافظات.\nاكتب "قسم رجالي" أو "قسم نسواني" أو حدد ميزانيتك لأرشّح لك القطع المناسبة.';
     }
 
     function handleAISubmit() {
