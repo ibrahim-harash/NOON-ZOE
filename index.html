@@ -467,7 +467,7 @@
       padding: 16px 12px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease;
       box-shadow: var(--shadow);
     }
 
@@ -492,13 +492,14 @@
       font-size: 0.74rem;
       color: var(--muted);
       margin-top: 4px;
+      direction: ltr;
     }
 
     .controls-bar {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .search-row-wrap {
@@ -524,80 +525,92 @@
       border-color: var(--accent);
     }
 
-    .categories-list {
+    .directory-stack {
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: thin;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .subcategories-wrap {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
+    .directory-group-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
     }
 
-    .subcategories-wrap.visible {
+    .directory-group-header {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
-    .subcategories-label {
-      font-size: 0.78rem;
+    .directory-group-title {
+      font-size: 1.02rem;
       font-weight: 800;
-      color: var(--muted);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .subcategories-list {
+    .directory-group-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .subcat-pills-row {
       display: flex;
       gap: 7px;
       flex-wrap: wrap;
     }
 
-    .cat-pill {
-      white-space: nowrap;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+    .subcat-chip-btn {
       font-family: 'Cairo', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .cat-pill.active,
-    .cat-pill:hover {
-      background: var(--accent);
-      color: var(--accent-contrast);
-      border-color: var(--accent);
-    }
-
-    .subcat-pill {
-      white-space: nowrap;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
-    .subcat-pill.active,
-    .subcat-pill:hover {
+    .subcat-chip-btn:hover {
       background: var(--accent);
       color: var(--accent-contrast);
       border-color: var(--accent);
+    }
+
+    .subcat-chip-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .active-filter-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+
+    .active-filter-banner.visible {
+      display: flex;
     }
 
     .products-grid {
@@ -1268,7 +1281,7 @@
         </div>
         <h1>NOON ZOE — أناقة واختيارات مدروسة</h1>
         <p>
-          متجر متخصص بتشكيلات مختارة بعناية للنساء والرجال، مع أقسام متنوعة تشمل الألبسة، الإكسسوارات، الحقائب، الأحذية، والمكياج.
+          متجر متخصص بتشكيلات مختارة بعناية للنساء والرجال، مع أقسام واضحة وسهلة التصفح.
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
           <button class="btn btn-primary-bw" id="heroBrowseBtn">🛍️ تصفّح المنتجات الآن</button>
@@ -1285,16 +1298,16 @@
         </div>
 
         <div class="info-box">
-          <h3>✨ اختيارات مدروسة وأقسام متكاملة</h3>
+          <h3>✨ أقسام منظمة وواضحة</h3>
           <p>
-            قسم نسواني يضم Nails، Bags، Accessories، Dresses، Shoes، Heels، Caps، Makeup، Matching sets، وقسم رجالي يضم ساعات، طواقي، جزادين، بالإضافة إلى متنوعات.
+            نسواني ورجالي مع أقسام فرعية مرتبة تشمل الألبسة، الإكسسوارات، أواعي الجيم، الحقائب، والأحذية.
           </p>
         </div>
 
         <div class="info-box">
           <h3>📦 طلب سريع عبر واتساب</h3>
           <p>
-            اختر القسم والفئة الفرعية، حدد اللون والمقاس، وأرسل طلبك مباشرة إلى الرقم 0962564221.
+            اختر القسم، حدد اللون والمقاس، وأرسل طلبك مباشرة إلى الرقم 0962564221.
           </p>
         </div>
       </div>
@@ -1313,12 +1326,14 @@
           </button>
         </div>
 
-        <div class="categories-list" id="categoriesBar"></div>
+        <div class="directory-stack" id="categoriesDirectoryStack"></div>
+      </div>
 
-        <div class="subcategories-wrap" id="subcategoriesWrap">
-          <div class="subcategories-label" id="subcategoriesLabel">الأقسام الفرعية:</div>
-          <div class="subcategories-list" id="subcategoriesBar"></div>
+      <div class="active-filter-banner" id="activeFilterBanner">
+        <div>
+          الفلتر الحالي: <strong id="activeFilterText">الكل</strong>
         </div>
+        <button type="button" class="btn btn-outline" id="clearFilterBtn" style="padding:4px 10px; font-size:0.78rem;">عرض الكل</button>
       </div>
 
       <div class="products-grid" id="productsGrid"></div>
@@ -1329,7 +1344,7 @@
       <div class="ai-section">
         <div class="ai-header">
           <h2>✨ مساعد NOON ZOE الذكي</h2>
-          <p style="font-size: 0.85rem; color: var(--muted);">يساعدك في استكشاف أقسام النساء والرجال والمتنوعات، حسب ميزانيتك، اللون، أو المقاس.</p>
+          <p style="font-size: 0.85rem; color: var(--muted);">يساعدك في استكشاف أقسام نسواني ورجالي ومتنوعات حسب ميزانيتك، اللون، أو المقاس.</p>
         </div>
 
         <div class="quick-prompts" id="quickPromptsBar"></div>
@@ -1337,7 +1352,7 @@
         <div class="ai-chat-box" id="aiChatBox"></div>
 
         <div class="ai-input-row">
-          <input type="text" id="aiInput" class="form-control" placeholder="اسأل عن قسم نسواني، قسم رجالي، متنوعات، ميزانيتك، أو التوصيل والشحن..." />
+          <input type="text" id="aiInput" class="form-control" placeholder="اسأل عن نسواني، رجالي، أواعي الجيم، ميزانيتك، أو التوصيل والشحن..." />
           <button class="btn btn-primary-bw" id="aiSendBtn">إرسال</button>
         </div>
       </div>
@@ -1403,7 +1418,7 @@
       <div class="mandatory-alert" style="margin-top:0;">
         <strong>معلومات المتجر والتوصيل</strong>
         <div style="font-size:0.84rem;">• توصيل دمشق والأرياف، وشحن للمحافظات</div>
-        <div style="font-size:0.84rem;">• الأقسام: قسم نسواني، قسم رجالي، ومتنوعات</div>
+        <div style="font-size:0.84rem;">• الأقسام: نسواني، رجالي، ومتنوعات</div>
         <div style="font-size:0.84rem;">• رقم استلام الطلبات: 0962564221</div>
       </div>
     </div>
@@ -1481,48 +1496,98 @@
       return (!isNaN(saved) && saved > 0) ? saved : DEFAULT_USD_TO_SYP;
     })();
 
-    const MAIN_CATEGORIES = [
-      "الكل",
-      "قسم نسواني",
-      "قسم رجالي",
-      "متنوعات"
+    const SECTION_GROUPS = [
+      {
+        key: "نسواني",
+        title: "نسواني",
+        icon: "👗",
+        subs: [
+          "Nails",
+          "Bags",
+          "Accessories",
+          "Dresses",
+          "Shoes",
+          "Heels",
+          "Caps",
+          "Makeup",
+          "Matching sets",
+          "Jacket",
+          "Pajama pants"
+        ]
+      },
+      {
+        key: "رجالي",
+        title: "رجالي",
+        icon: "👔",
+        subs: [
+          "Watches",
+          "Caps",
+          "Wallets",
+          "Hoodies",
+          "Jacket",
+          "Pajama pants",
+          "Gym wear",
+          "T-shirts"
+        ]
+      },
+      {
+        key: "متنوعات",
+        title: "متنوعات",
+        icon: "✨",
+        subs: [
+          "Miscellaneous"
+        ]
+      }
     ];
 
-    const SUBCATEGORIES_BY_MAIN = {
-      "قسم نسواني": [
-        "Nails",
-        "Bags",
-        "Accessories",
-        "Dresses",
-        "Shoes",
-        "Heels",
-        "Caps",
-        "Makeup",
-        "Matching sets"
-      ],
-      "قسم رجالي": [
-        "ساعات",
-        "طواقي",
-        "جزادين"
-      ]
-    };
+    function normalizeGroupKey(rawCat, rawSubCat) {
+      const cat = (rawCat || "").trim().toLowerCase();
+      const sub = (rawSubCat || "").trim().toLowerCase();
 
-    const ALL_SUBCATEGORIES = [
-      ...SUBCATEGORIES_BY_MAIN["قسم نسواني"],
-      ...SUBCATEGORIES_BY_MAIN["قسم رجالي"]
-    ];
+      if (cat.includes("نسائ") || cat.includes("نساء") || cat.includes("women") ||
+          ["nails", "bags", "accessories", "dresses", "shoes", "heels", "makeup", "matching sets"].includes(sub)) {
+        return "نسواني";
+      }
+      if (cat.includes("رجال") || cat.includes("men") || cat.includes("جيم") || cat.includes("gym") ||
+          ["watches", "wallets", "gym wear", "t-shirts", "ساعات", "طواقي", "جزادين"].includes(sub)) {
+        return "رجالي";
+      }
+      if (SECTION_GROUPS.some(g => g.key === rawCat)) {
+        return rawCat;
+      }
+      return "متنوعات";
+    }
 
-    const CAT_ICONS = {
-      "قسم نسواني": "👗",
-      "قسم رجالي": "👔",
-      "متنوعات": "✨"
-    };
+    function normalizeSubKey(rawCat, rawSubCat) {
+      const legacyMap = {
+        "ساعات": "Watches",
+        "طواقي": "Caps",
+        "جزادين": "Wallets",
+        "أواعي الجيم": "Gym wear",
+        "gym sets": "Gym wear",
+        "leggings": "Gym wear",
+        "shorts": "Gym wear"
+      };
+      const sub = (rawSubCat || "").trim();
+      if (sub) return legacyMap[sub] || legacyMap[sub.toLowerCase()] || sub;
 
-    const CAT_SUB_PREVIEW = {
-      "قسم نسواني": "Nails • Bags • Accessories • Dresses • Shoes • Heels • Caps • Makeup • Matching sets",
-      "قسم رجالي": "ساعات • طواقي • جزادين",
-      "متنوعات": "قطع متنوعة مختارة"
-    };
+      const cat = (rawCat || "").trim();
+      if (legacyMap[cat] || legacyMap[cat.toLowerCase()]) {
+        return legacyMap[cat] || legacyMap[cat.toLowerCase()];
+      }
+
+      for (const grp of SECTION_GROUPS) {
+        const found = grp.subs.find(s => s.toLowerCase() === cat.toLowerCase());
+        if (found) return found;
+      }
+      return "";
+    }
+
+    function formatCategoryLabel(product) {
+      const grp = normalizeGroupKey(product.category, product.subCategory);
+      const sub = normalizeSubKey(product.category, product.subCategory);
+      return sub ? `${grp} • ${sub}` : grp;
+    }
 
     document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
     let lastTouchEnd = 0;
@@ -1548,43 +1613,14 @@
       return [LOGO_SRC];
     }
 
-    function inferMainCategory(rawCat, rawSubCat) {
-      const cat = (rawCat || "").trim();
-      const sub = (rawSubCat || "").trim();
-      if (MAIN_CATEGORIES.includes(cat)) return cat;
-      if (SUBCATEGORIES_BY_MAIN["قسم نسواني"].some(s => s.toLowerCase() === cat.toLowerCase() || s.toLowerCase() === sub.toLowerCase())) {
-        return "قسم نسواني";
-      }
-      if (SUBCATEGORIES_BY_MAIN["قسم رجالي"].some(s => s === cat || s === sub)) {
-        return "قسم رجالي";
-      }
-      if (cat.includes("نسائ") || cat.includes("نساء")) return "قسم نسواني";
-      if (cat.includes("رجال")) return "قسم رجالي";
-      return "متنوعات";
-    }
-
-    function inferSubCategory(rawCat, rawSubCat) {
-      const cat = (rawCat || "").trim();
-      const sub = (rawSubCat || "").trim();
-      if (sub) return sub;
-      const matched = ALL_SUBCATEGORIES.find(s => s.toLowerCase() === cat.toLowerCase());
-      return matched || "";
-    }
-
-    function formatCategoryLabel(product) {
-      const mainCat = inferMainCategory(product.category, product.subCategory);
-      const subCat = inferSubCategory(product.category, product.subCategory);
-      return subCat ? `${mainCat} — ${subCat}` : mainCat;
-    }
-
-    const PRODUCTS_CACHE_KEY = "noon_zoe_products_bw_v1";
+    const PRODUCTS_CACHE_KEY = "noon_zoe_products_v3";
     function sanitizeProductForCache(p) {
       const imgs = getProductImages(p);
       return {
         id: p.id,
         name: p.name || "",
-        category: inferMainCategory(p.category, p.subCategory),
-        subCategory: inferSubCategory(p.category, p.subCategory),
+        category: normalizeGroupKey(p.category, p.subCategory),
+        subCategory: normalizeSubKey(p.category, p.subCategory),
         price: Number(p.price) || 0,
         images: imgs.length ? imgs : [LOGO_SRC],
         image: imgs[0] || LOGO_SRC,
@@ -1613,8 +1649,8 @@
     }
 
     let allProducts = readCachedProducts();
-    let selectedCategory = "الكل";
-    let selectedSubCategory = "الكل";
+    let activeGroupFilter = "الكل";
+    let activeSubFilter = "";
     let searchQuery = "";
     let currentView = "homeView";
     let isHandlingPopState = false;
@@ -1709,22 +1745,13 @@
       const subParam = params.get("sub");
       const viewParam = params.get("view");
 
-      if (catParam && MAIN_CATEGORIES.includes(catParam)) {
-        selectedCategory = catParam;
-        selectedSubCategory = "الكل";
-      } else if (catParam) {
-        const matchedMain = inferMainCategory(catParam, "");
-        const matchedSub = inferSubCategory(catParam, "");
-        selectedCategory = matchedMain;
-        selectedSubCategory = matchedSub || "الكل";
+      if (catParam && catParam !== "الكل") {
+        activeGroupFilter = normalizeGroupKey(catParam, subParam || "");
+        activeSubFilter = subParam ? normalizeSubKey(activeGroupFilter, subParam) : normalizeSubKey(catParam, "");
       }
 
-      if (subParam) {
-        selectedSubCategory = subParam;
-      }
-
-      renderCategories();
-      renderSubCategories();
+      renderDirectoryStack();
+      updateFilterBanner();
       renderProducts();
 
       if (viewParam === "products" || catParam || subParam) {
@@ -1837,8 +1864,8 @@
       refreshBrandLogos();
       syncCurrencyUI();
       renderHomeCategories();
-      renderCategories();
-      renderSubCategories();
+      renderDirectoryStack();
+      updateFilterBanner();
       renderProducts();
       renderQuickPrompts();
       resetWelcomeMessage();
@@ -1917,27 +1944,26 @@
       alert("تم نسخ رابط متجر NOON ZOE ✓");
     });
 
-    const categoriesBar = document.getElementById("categoriesBar");
-    const subcategoriesWrap = document.getElementById("subcategoriesWrap");
-    const subcategoriesLabel = document.getElementById("subcategoriesLabel");
-    const subcategoriesBar = document.getElementById("subcategoriesBar");
+    const categoriesDirectoryStack = document.getElementById("categoriesDirectoryStack");
+    const activeFilterBanner = document.getElementById("activeFilterBanner");
+    const activeFilterText = document.getElementById("activeFilterText");
     const homeCatsGrid = document.getElementById("homeCatsGrid");
 
     function renderHomeCategories() {
       homeCatsGrid.innerHTML = "";
-      MAIN_CATEGORIES.filter(c => c !== "الكل").forEach(cat => {
+      SECTION_GROUPS.forEach(grp => {
         const card = document.createElement("div");
         card.className = "home-cat-card";
         card.innerHTML = `
-          <span class="home-cat-icon">${CAT_ICONS[cat] || "🛍️"}</span>
-          <div class="home-cat-name">${cat}</div>
-          <div class="home-cat-sub">${CAT_SUB_PREVIEW[cat] || ""}</div>
+          <span class="home-cat-icon">${grp.icon}</span>
+          <div class="home-cat-name">${grp.title}</div>
+          <div class="home-cat-sub">${grp.subs.join(" • ")}</div>
         `;
         card.addEventListener("click", () => {
-          selectedCategory = cat;
-          selectedSubCategory = "الكل";
-          renderCategories();
-          renderSubCategories();
+          activeGroupFilter = grp.key;
+          activeSubFilter = "";
+          renderDirectoryStack();
+          updateFilterBanner();
           renderProducts();
           switchView("productsView", true);
         });
@@ -1945,59 +1971,76 @@
       });
     }
 
-    function renderCategories() {
-      categoriesBar.innerHTML = "";
-      MAIN_CATEGORIES.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = `cat-pill ${selectedCategory === cat ? "active" : ""}`;
-        btn.textContent = cat;
-        btn.addEventListener("click", () => {
-          selectedCategory = cat;
-          selectedSubCategory = "الكل";
-          renderCategories();
-          renderSubCategories();
+    function renderDirectoryStack() {
+      categoriesDirectoryStack.innerHTML = "";
+
+      SECTION_GROUPS.forEach(grp => {
+        const card = document.createElement("div");
+        card.className = "directory-group-card";
+
+        const isGroupSelected = activeGroupFilter === grp.key && !activeSubFilter;
+
+        card.innerHTML = `
+          <div class="directory-group-header">
+            <div class="directory-group-title">
+              <span>${grp.icon}</span>
+              <span>${grp.title}</span>
+            </div>
+            <div class="directory-group-actions">
+              <button type="button" class="subcat-chip-btn ${isGroupSelected ? "active" : ""}" data-all-group="${grp.key}">
+                الكل في ${grp.title}
+              </button>
+            </div>
+          </div>
+          <div class="subcat-pills-row">
+            ${grp.subs.map(sub => {
+              const isSelected = activeGroupFilter === grp.key && activeSubFilter.toLowerCase() === sub.toLowerCase();
+              return `<button type="button" class="subcat-chip-btn ${isSelected ? "active" : ""}" data-grp="${grp.key}" data-sub="${sub}">${sub}</button>`;
+            }).join("")}
+          </div>
+        `;
+
+        card.querySelector(`[data-all-group="${grp.key}"]`).addEventListener("click", () => {
+          activeGroupFilter = grp.key;
+          activeSubFilter = "";
+          renderDirectoryStack();
+          updateFilterBanner();
           renderProducts();
         });
-        categoriesBar.appendChild(btn);
+
+        card.querySelectorAll("[data-sub]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeGroupFilter = btn.dataset.grp;
+            activeSubFilter = btn.dataset.sub;
+            renderDirectoryStack();
+            updateFilterBanner();
+            renderProducts();
+          });
+        });
+
+        categoriesDirectoryStack.appendChild(card);
       });
     }
 
-    function renderSubCategories() {
-      const subs = SUBCATEGORIES_BY_MAIN[selectedCategory];
-      if (!subs || !subs.length) {
-        subcategoriesWrap.classList.remove("visible");
-        subcategoriesBar.innerHTML = "";
+    function updateFilterBanner() {
+      if (activeGroupFilter === "الكل" && !activeSubFilter) {
+        activeFilterBanner.classList.remove("visible");
+        activeFilterText.textContent = "الكل";
         return;
       }
-
-      subcategoriesWrap.classList.add("visible");
-      subcategoriesLabel.textContent = `أقسام ${selectedCategory}:`;
-      subcategoriesBar.innerHTML = "";
-
-      const allBtn = document.createElement("button");
-      allBtn.type = "button";
-      allBtn.className = `subcat-pill ${selectedSubCategory === "الكل" ? "active" : ""}`;
-      allBtn.textContent = "الكل";
-      allBtn.addEventListener("click", () => {
-        selectedSubCategory = "الكل";
-        renderSubCategories();
-        renderProducts();
-      });
-      subcategoriesBar.appendChild(allBtn);
-
-      subs.forEach(sub => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `subcat-pill ${selectedSubCategory === sub ? "active" : ""}`;
-        btn.textContent = sub;
-        btn.addEventListener("click", () => {
-          selectedSubCategory = sub;
-          renderSubCategories();
-          renderProducts();
-        });
-        subcategoriesBar.appendChild(btn);
-      });
+      activeFilterBanner.classList.add("visible");
+      activeFilterText.textContent = activeSubFilter
+        ? `${activeGroupFilter} — ${activeSubFilter}`
+        : activeGroupFilter;
     }
+
+    document.getElementById("clearFilterBtn").addEventListener("click", () => {
+      activeGroupFilter = "الكل";
+      activeSubFilter = "";
+      renderDirectoryStack();
+      updateFilterBanner();
+      renderProducts();
+    });
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
       searchQuery = e.target.value.trim().toLowerCase();
@@ -2027,13 +2070,15 @@
 
     function renderProducts() {
       const filtered = allProducts.filter(p => {
-        const pMain = inferMainCategory(p.category, p.subCategory);
-        const pSub = inferSubCategory(p.category, p.subCategory);
-        const matchCat = selectedCategory === "الكل" || pMain === selectedCategory;
-        const matchSub = selectedSubCategory === "الكل" || pSub.toLowerCase() === selectedSubCategory.toLowerCase();
-        const haystack = `${p.name || ""} ${pMain} ${pSub} ${p.description || ""} ${(p.colors || []).join(" ")} ${(p.sizes || []).join(" ")}`.toLowerCase();
+        const pGrp = normalizeGroupKey(p.category, p.subCategory);
+        const pSub = normalizeSubKey(p.category, p.subCategory);
+
+        const matchGroup = activeGroupFilter === "الكل" || pGrp === activeGroupFilter;
+        const matchSub = !activeSubFilter || pSub.toLowerCase() === activeSubFilter.toLowerCase();
+        const haystack = `${p.name || ""} ${pGrp} ${pSub} ${p.description || ""} ${(p.colors || []).join(" ")} ${(p.sizes || []).join(" ")}`.toLowerCase();
         const matchSearch = !searchQuery || haystack.includes(searchQuery);
-        return matchCat && matchSub && matchSearch;
+
+        return matchGroup && matchSub && matchSearch;
       });
 
       if (!filtered.length) {
@@ -2329,16 +2374,16 @@
 
     function resetWelcomeMessage() {
       if (aiChatBox && aiChatBox.children.length === 0) {
-        appendChatMsg("أهلاً بك في NOON ZOE! 👋\nأنا مساعدك الذكي؛ بقدر أساعدك تختار من القسم النسواني أو القسم الرجالي أو المتنوعات حسب ميزانيتك، أو أجاوبك عن توصيل دمشق والأرياف وشحن المحافظات.", "bot");
+        appendChatMsg("أهلاً بك في NOON ZOE! 👋\nأنا مساعدك الذكي؛ بقدر أساعدك تختار من قسم نسواني أو رجالي (بما فيها أواعي الجيم) حسب ميزانيتك، أو أجاوبك عن توصيل دمشق والأرياف وشحن المحافظات.", "bot");
       }
     }
 
     function renderQuickPrompts() {
       const prompts = [
-        { label: "👗 قسم نسواني", q: "شو في قطع بالقسم النسواني؟" },
-        { label: "👔 قسم رجالي", q: "شو في قطع بالقسم الرجالي؟" },
-        { label: "🚚 التوصيل والشحن", q: "كيف التوصيل والشحن للمحافظات؟" },
-        { label: "🏷️ أرخص القطع", q: "شو أرخص المنتجات المتوفرة؟" }
+        { label: "👗 نسواني", q: "شو في قطع بقسم نسواني؟" },
+        { label: "👔 رجالي", q: "شو في قطع بقسم رجالي؟" },
+        { label: "🏋️ Gym wear", q: "شو في أواعي جيم بقسم الرجال؟" },
+        { label: "🚚 التوصيل والشحن", q: "كيف التوصيل والشحن للمحافظات؟" }
       ];
       quickPromptsBar.innerHTML = "";
       prompts.forEach(item => {
@@ -2386,18 +2431,24 @@
         return `${DELIVERY_NOTE}.\nعند الطلب يتم إرسال التفاصيل مباشرة إلى الرقم 0962564221.`;
       }
 
-      if (q.includes("نسواني") || q.includes("نساء") || q.includes("صبايا") || q.includes("nails") || q.includes("bags") || q.includes("accessories") || q.includes("dresses") || q.includes("shoes") || q.includes("heels") || q.includes("caps") || q.includes("makeup") || q.includes("matching")) {
-        const womenItems = allProducts.filter(p => inferMainCategory(p.category, p.subCategory) === "قسم نسواني");
-        const subList = SUBCATEGORIES_BY_MAIN["قسم نسواني"].join("، ");
-        if (!womenItems.length) return `القسم النسواني يضم: ${subList}.\nلا توجد منتجات مضافة حالياً ضمن هذا القسم.`;
-        return `القسم النسواني يضم (${subList}):\n\n` + womenItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
+      if (q.includes("جيم") || q.includes("gym")) {
+        const gymItems = allProducts.filter(p => normalizeSubKey(p.category, p.subCategory).toLowerCase() === "gym wear");
+        if (!gymItems.length) return "Gym wear موجودة ضمن قسم رجالي، ولا توجد قطع مضافة حالياً.";
+        return "أواعي الجيم (Gym wear ضمن قسم رجالي):\n\n" + gymItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} — ${formatPrice(p.price)}`).join("\n");
       }
 
-      if (q.includes("رجالي") || q.includes("رجال") || q.includes("ساعات") || q.includes("طواقي") || q.includes("جزادين")) {
-        const menItems = allProducts.filter(p => inferMainCategory(p.category, p.subCategory) === "قسم رجالي");
-        const subList = SUBCATEGORIES_BY_MAIN["قسم رجالي"].join("، ");
-        if (!menItems.length) return `القسم الرجالي يضم: ${subList}.\nلا توجد منتجات مضافة حالياً ضمن هذا القسم.`;
-        return `القسم الرجالي يضم (${subList}):\n\n` + menItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
+      if (q.includes("نسواني") || q.includes("نساء") || q.includes("صبايا") || q.includes("nails") || q.includes("bags") || q.includes("accessories") || q.includes("dresses") || q.includes("shoes") || q.includes("heels") || q.includes("makeup") || q.includes("matching")) {
+        const wGrp = SECTION_GROUPS.find(g => g.key === "نسواني");
+        const items = allProducts.filter(p => normalizeGroupKey(p.category, p.subCategory) === "نسواني");
+        if (!items.length) return `قسم نسواني يضم: ${wGrp.subs.join("، ")}.\nلا توجد منتجات مضافة حالياً ضمن هذا القسم.`;
+        return `قسم نسواني (${wGrp.subs.join("، ")}):\n\n` + items.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
+      }
+
+      if (q.includes("رجالي") || q.includes("رجال") || q.includes("watches") || q.includes("wallets") || q.includes("hoodies") || q.includes("t-shirts")) {
+        const mGrp = SECTION_GROUPS.find(g => g.key === "رجالي");
+        const items = allProducts.filter(p => normalizeGroupKey(p.category, p.subCategory) === "رجالي");
+        if (!items.length) return `قسم رجالي يضم: ${mGrp.subs.join("، ")}.\nلا توجد منتجات مضافة حالياً ضمن هذا القسم.`;
+        return `قسم رجالي (${mGrp.subs.join("، ")}):\n\n` + items.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
       }
 
       const budgetMatch = q.match(/(\d+(?:\.\d+)?)/);
@@ -2410,12 +2461,6 @@
         return `منتجات مناسبة لميزانيتك:\n\n` + within.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
       }
 
-      if (q.includes("ارخص") || q.includes("أرخص")) {
-        if (!allProducts.length) return "لا توجد منتجات مضافة حالياً.";
-        const sorted = [...allProducts].sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
-        return "أرخص المنتجات المتوفرة حالياً:\n\n" + sorted.slice(0, 4).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
-      }
-
       const matched = allProducts.filter(p =>
         `${p.name || ""} ${formatCategoryLabel(p)} ${p.description || ""} ${(p.colors || []).join(" ")} ${(p.sizes || []).join(" ")}`.toLowerCase().includes(q)
       );
@@ -2424,7 +2469,7 @@
         return "إليك المنتجات المطابقة لبحثك:\n\n" + matched.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
       }
 
-      return `متجر NOON ZOE يضم القسم النسواني والقسم الرجالي ومتنوعات، مع ${DELIVERY_NOTE}.\nاكتب "قسم نسواني" أو "قسم رجالي" أو حدد ميزانيتك لأرشّح لك المنتجات المناسبة.`;
+      return `متجر NOON ZOE يضم قسم نسواني وقسم رجالي (مع Gym wear)، مع ${DELIVERY_NOTE}.\nاكتب "نسواني" أو "رجالي" أو حدد ميزانيتك لأرشّح لك المنتجات المناسبة.`;
     }
 
     function handleAISubmit() {
