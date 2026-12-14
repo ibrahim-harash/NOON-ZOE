@@ -1293,14 +1293,14 @@
         <div class="info-box">
           <h3>🚚 توصيل دمشق والأرياف وشحن للمحافظات</h3>
           <p>
-            توصيل دمشق والأرياف، وشحن للمحافظات السورية كافة أينما كنت.
+            توصيل دمشق والأرياف، وشحن للمحافظات السورية كافة.
           </p>
         </div>
 
         <div class="info-box">
           <h3>✨ أقسام منظمة وواضحة</h3>
           <p>
-            نسواني ورجالي مع أقسام فرعية مرتبة تشمل الألبسة، الإكسسوارات، أواعي الجيم، الحقائب، والأحذية.
+            نسواني ورجالي مع أقسام فرعية مرتبة تشمل الملابس، الإكسسوارات، الحقائب، والأحذية.
           </p>
         </div>
 
@@ -1352,7 +1352,7 @@
         <div class="ai-chat-box" id="aiChatBox"></div>
 
         <div class="ai-input-row">
-          <input type="text" id="aiInput" class="form-control" placeholder="اسأل عن نسواني، رجالي، أواعي الجيم، ميزانيتك، أو التوصيل والشحن..." />
+          <input type="text" id="aiInput" class="form-control" placeholder="اسأل عن نسواني، رجالي، ملابس الجيم، ميزانيتك، أو التوصيل والشحن..." />
           <button class="btn btn-primary-bw" id="aiSendBtn">إرسال</button>
         </div>
       </div>
@@ -1417,7 +1417,7 @@
 
       <div class="mandatory-alert" style="margin-top:0;">
         <strong>معلومات المتجر والتوصيل</strong>
-        <div style="font-size:0.84rem;">• توصيل دمشق والأرياف، وشحن للمحافظات</div>
+        <div style="font-size:0.84rem;">• توصيل دمشق والأرياف، وشحن للمحافظات السورية كافة</div>
         <div style="font-size:0.84rem;">• الأقسام: نسواني، رجالي، ومتنوعات</div>
         <div style="font-size:0.84rem;">• رقم استلام الطلبات: 0962564221</div>
       </div>
@@ -1488,7 +1488,7 @@
     const CURRENCY_KEY = "noon_zoe_currency";
     const RATE_KEY = "noon_zoe_usd_to_syp";
     const LOGO_SRC = "noon.jpg?v=20261213_5";
-    const DELIVERY_NOTE = "توصيل دمشق والأرياف، وشحن للمحافظات";
+    const DELIVERY_NOTE = "توصيل دمشق والأرياف، وشحن للمحافظات السورية كافة";
 
     let currentCurrency = localStorage.getItem(CURRENCY_KEY) === "SYP" ? "SYP" : "USD";
     let usdToSypRate = (() => {
@@ -1512,7 +1512,9 @@
           "Makeup",
           "Matching sets",
           "Jacket",
-          "Pajama pants"
+          "Pajama pants",
+          "Gym wear",
+          "Glasses"
         ]
       },
       {
@@ -1545,7 +1547,7 @@
       const sub = (rawSubCat || "").trim().toLowerCase();
 
       if (cat.includes("نسائ") || cat.includes("نساء") || cat.includes("women") ||
-          ["nails", "bags", "accessories", "dresses", "shoes", "heels", "makeup", "matching sets"].includes(sub)) {
+          ["nails", "bags", "accessories", "dresses", "shoes", "heels", "makeup", "matching sets", "glasses"].includes(sub)) {
         return "نسواني";
       }
       if (cat.includes("رجال") || cat.includes("men") || cat.includes("جيم") || cat.includes("gym") ||
@@ -1564,6 +1566,7 @@
         "طواقي": "Caps",
         "جزادين": "Wallets",
         "أواعي الجيم": "Gym wear",
+        "ملابس الجيم": "Gym wear",
         "gym sets": "Gym wear",
         "leggings": "Gym wear",
         "shorts": "Gym wear"
@@ -1613,7 +1616,7 @@
       return [LOGO_SRC];
     }
 
-    const PRODUCTS_CACHE_KEY = "noon_zoe_products_v3";
+    const PRODUCTS_CACHE_KEY = "noon_zoe_products_v5";
     function sanitizeProductForCache(p) {
       const imgs = getProductImages(p);
       return {
@@ -2374,7 +2377,7 @@
 
     function resetWelcomeMessage() {
       if (aiChatBox && aiChatBox.children.length === 0) {
-        appendChatMsg("أهلاً بك في NOON ZOE! 👋\nأنا مساعدك الذكي؛ بقدر أساعدك تختار من قسم نسواني أو رجالي (بما فيها أواعي الجيم) حسب ميزانيتك، أو أجاوبك عن توصيل دمشق والأرياف وشحن المحافظات.", "bot");
+        appendChatMsg("أهلاً بك في NOON ZOE! 👋\nأنا مساعدك الذكي؛ بقدر أساعدك تختار من قسم نسواني أو رجالي (بما فيها ملابس الجيم) حسب ميزانيتك، أو أجاوبك عن توصيل دمشق والأرياف وشحن المحافظات.", "bot");
       }
     }
 
@@ -2382,7 +2385,7 @@
       const prompts = [
         { label: "👗 نسواني", q: "شو في قطع بقسم نسواني؟" },
         { label: "👔 رجالي", q: "شو في قطع بقسم رجالي؟" },
-        { label: "🏋️ Gym wear", q: "شو في أواعي جيم بقسم الرجال؟" },
+        { label: "🏋️ Gym wear", q: "شو في ملابس جيم؟" },
         { label: "🚚 التوصيل والشحن", q: "كيف التوصيل والشحن للمحافظات؟" }
       ];
       quickPromptsBar.innerHTML = "";
@@ -2433,11 +2436,11 @@
 
       if (q.includes("جيم") || q.includes("gym")) {
         const gymItems = allProducts.filter(p => normalizeSubKey(p.category, p.subCategory).toLowerCase() === "gym wear");
-        if (!gymItems.length) return "Gym wear موجودة ضمن قسم رجالي، ولا توجد قطع مضافة حالياً.";
-        return "أواعي الجيم (Gym wear ضمن قسم رجالي):\n\n" + gymItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} — ${formatPrice(p.price)}`).join("\n");
+        if (!gymItems.length) return "Gym wear متوفرة ضمن قسمي نسواني ورجالي، ولا توجد قطع مضافة حالياً.";
+        return "ملابس الجيم (Gym wear):\n\n" + gymItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
       }
 
-      if (q.includes("نسواني") || q.includes("نساء") || q.includes("صبايا") || q.includes("nails") || q.includes("bags") || q.includes("accessories") || q.includes("dresses") || q.includes("shoes") || q.includes("heels") || q.includes("makeup") || q.includes("matching")) {
+      if (q.includes("نسواني") || q.includes("نساء") || q.includes("صبايا") || q.includes("nails") || q.includes("bags") || q.includes("accessories") || q.includes("dresses") || q.includes("shoes") || q.includes("heels") || q.includes("makeup") || q.includes("matching") || q.includes("glasses")) {
         const wGrp = SECTION_GROUPS.find(g => g.key === "نسواني");
         const items = allProducts.filter(p => normalizeGroupKey(p.category, p.subCategory) === "نسواني");
         if (!items.length) return `قسم نسواني يضم: ${wGrp.subs.join("، ")}.\nلا توجد منتجات مضافة حالياً ضمن هذا القسم.`;
