@@ -9,34 +9,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --gold: #d4af37;
-      --gold-light: #f3d576;
-      --gold-dark: #9c7a1c;
+      --accent: #ffffff;
+      --accent-soft: #e5e5e5;
+      --accent-contrast: #090909;
       --bg: #090909;
       --surface: #141414;
       --surface-2: #1e1e1e;
       --pure-white: #ffffff;
-      --cream: #f8f6f0;
+      --cream: #f5f5f5;
       --text: #ffffff;
-      --muted: #c2bdb2;
-      --border: rgba(212, 175, 55, 0.28);
+      --muted: #bdbdbd;
+      --border: rgba(255, 255, 255, 0.22);
       --danger: #e05252;
       --shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
     }
 
     [data-theme="light"] {
-      --gold: #c59b27;
-      --gold-light: #e5be52;
-      --gold-dark: #967212;
+      --accent: #0b0b0b;
+      --accent-soft: #262626;
+      --accent-contrast: #ffffff;
       --bg: #ffffff;
-      --surface: #f7f7f7;
-      --surface-2: #efefef;
+      --surface: #f6f6f6;
+      --surface-2: #ececec;
       --pure-white: #ffffff;
       --cream: #ffffff;
       --text: #0b0b0b;
-      --muted: #55524b;
-      --border: rgba(184, 144, 24, 0.32);
-      --danger: #d64545;
+      --muted: #525252;
+      --border: rgba(11, 11, 11, 0.2);
+      --danger: #c93838;
       --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
     }
 
@@ -99,8 +99,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: none;
-      box-shadow: none;
+      border: 1px solid var(--border);
       background: transparent;
     }
 
@@ -109,8 +108,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      border: none;
-      box-shadow: none;
       transform-origin: center center;
       animation: gentleSway 3.2s ease-in-out infinite;
     }
@@ -118,13 +115,13 @@
     .splash-title {
       font-size: 1.85rem;
       font-weight: 800;
-      color: var(--gold-light);
+      color: var(--text);
       letter-spacing: 0.5px;
     }
 
     .splash-sub {
       font-size: 1rem;
-      color: var(--text);
+      color: var(--muted);
       max-width: 390px;
       font-weight: 600;
     }
@@ -133,7 +130,7 @@
       width: 190px;
       height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(128, 128, 128, 0.22);
       overflow: hidden;
       margin-top: 6px;
     }
@@ -142,7 +139,7 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      background: var(--accent);
       animation: loadBar 1.5s ease forwards;
     }
 
@@ -186,8 +183,7 @@
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
-      border: none;
-      box-shadow: none;
+      border: 1px solid var(--border);
     }
 
     .brand-logo {
@@ -195,8 +191,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      border: none;
-      box-shadow: none;
       transform: scale(1.24);
       transform-origin: center center;
     }
@@ -204,7 +198,7 @@
     .brand-name {
       font-size: 1.15rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--text);
       line-height: 1.1;
     }
 
@@ -223,23 +217,23 @@
 
     .currency-toggle-btn {
       font-family: 'Cairo', sans-serif;
-      border: 1px solid var(--gold);
+      border: 1px solid var(--border);
       border-radius: 9px;
       padding: 6px 10px;
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
-      background: rgba(212, 175, 55, 0.14);
-      color: var(--gold-light);
+      background: var(--surface-2);
+      color: var(--text);
       display: inline-flex;
       align-items: center;
       gap: 4px;
       transition: all 0.18s ease;
     }
 
-    [data-theme="light"] .currency-toggle-btn {
-      color: var(--gold-dark);
-      background: rgba(197, 155, 39, 0.14);
+    .currency-toggle-btn:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
     }
 
     .main-menu {
@@ -262,8 +256,7 @@
       min-width: 34px;
       border-radius: 50%;
       overflow: hidden;
-      border: none;
-      box-shadow: none;
+      border: 1px solid var(--border);
       cursor: pointer;
     }
 
@@ -272,8 +265,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      border: none;
-      box-shadow: none;
       animation: gentleSway 3.4s ease-in-out infinite;
       transform-origin: center center;
     }
@@ -304,10 +295,9 @@
     }
 
     .menu-tab.active {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #0b0b0b;
-      border-color: transparent;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
     }
 
     .btn {
@@ -330,27 +320,22 @@
       transform: scale(0.97);
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #0b0b0b;
+    .btn-primary-bw {
+      background: var(--accent);
+      color: var(--accent-contrast);
       font-weight: 800;
+      border: 1px solid var(--accent);
     }
 
     .btn-outline {
-      background: var(--pure-white);
-      color: #0b0b0b;
+      background: var(--surface);
+      color: var(--text);
       border: 1px solid var(--border);
       font-weight: 800;
     }
 
-    [data-theme="dark"] .btn-outline {
-      background: #141414;
-      color: #ffffff;
-      border: 1px solid var(--border);
-    }
-
     .btn-outline:hover {
-      border-color: var(--gold);
+      background: var(--surface-2);
     }
 
     .btn-danger {
@@ -398,8 +383,7 @@
       border-radius: 50%;
       overflow: hidden;
       margin-bottom: 10px;
-      border: none;
-      box-shadow: none;
+      border: 1px solid var(--border);
     }
 
     .hero-logo-sway {
@@ -407,8 +391,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      border: none;
-      box-shadow: none;
       transform-origin: center center;
       animation: gentleSway 3.4s ease-in-out infinite;
     }
@@ -416,7 +398,7 @@
     .hero-card h1 {
       font-size: 1.42rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--text);
       margin-bottom: 8px;
     }
 
@@ -445,7 +427,7 @@
     .info-box h3 {
       font-size: 0.98rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--text);
       margin-bottom: 5px;
       display: flex;
       align-items: center;
@@ -460,7 +442,7 @@
     .section-heading {
       font-size: 1.08rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--text);
       margin: 16px 0 10px;
     }
 
@@ -473,7 +455,7 @@
 
     @media (min-width: 768px) {
       .home-cats-grid {
-        grid-template-columns: repeat(2, minmax(220px, 1fr));
+        grid-template-columns: repeat(3, minmax(200px, 1fr));
         gap: 14px;
       }
     }
@@ -485,13 +467,13 @@
       padding: 16px 12px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
       box-shadow: var(--shadow);
     }
 
     .home-cat-card:hover {
       transform: translateY(-2px);
-      border-color: var(--gold);
+      background: var(--surface-2);
     }
 
     .home-cat-icon {
@@ -501,9 +483,15 @@
     }
 
     .home-cat-name {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 800;
       color: var(--text);
+    }
+
+    .home-cat-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .controls-bar {
@@ -533,7 +521,7 @@
     }
 
     .search-box:focus {
-      border-color: var(--gold);
+      border-color: var(--accent);
     }
 
     .categories-list {
@@ -542,6 +530,32 @@
       overflow-x: auto;
       padding-bottom: 4px;
       scrollbar-width: thin;
+    }
+
+    .subcategories-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .subcategories-wrap.visible {
+      display: flex;
+    }
+
+    .subcategories-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .subcategories-list {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
     }
 
     .cat-pill {
@@ -560,9 +574,30 @@
 
     .cat-pill.active,
     .cat-pill:hover {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #0b0b0b;
-      border-color: transparent;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .subcat-pill {
+      white-space: nowrap;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .subcat-pill.active,
+    .subcat-pill:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
     }
 
     .products-grid {
@@ -624,8 +659,8 @@
       padding: 6px;
       font-size: 0.7rem;
       font-weight: 700;
-      color: var(--gold-light);
-      background: linear-gradient(90deg, rgba(20, 20, 20, 0.9) 25%, rgba(212, 175, 55, 0.16) 50%, rgba(20, 20, 20, 0.9) 75%);
+      color: var(--text);
+      background: linear-gradient(90deg, rgba(20, 20, 20, 0.9) 25%, rgba(255, 255, 255, 0.14) 50%, rgba(20, 20, 20, 0.9) 75%);
       background-size: 200% 100%;
       animation: tayfShimmer 1.25s infinite;
       pointer-events: none;
@@ -633,8 +668,8 @@
     }
 
     [data-theme="light"] .product-img-box.is-loading::after {
-      color: #8c6912;
-      background: linear-gradient(90deg, #f5f5f5 25%, #e8e0c5 50%, #f5f5f5 75%);
+      color: #0b0b0b;
+      background: linear-gradient(90deg, #f4f4f4 25%, #e0e0e0 50%, #f4f4f4 75%);
       background-size: 200% 100%;
     }
 
@@ -660,8 +695,8 @@
       top: 6px;
       inset-inline-end: 6px;
       background: rgba(10, 10, 10, 0.86);
-      color: var(--gold-light);
-      border: 1px solid var(--border);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 999px;
       padding: 1px 7px;
       font-size: 0.66rem;
@@ -682,8 +717,9 @@
     .product-cat {
       font-size: 0.65rem;
       font-weight: 700;
-      color: var(--gold);
-      background: rgba(212, 175, 55, 0.14);
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       padding: 1px 6px;
       border-radius: 999px;
       align-self: flex-start;
@@ -706,7 +742,7 @@
     .product-price {
       font-size: 0.86rem;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--text);
       margin-top: auto;
     }
 
@@ -759,7 +795,7 @@
 
     .ai-header h2 {
       font-size: 1.2rem;
-      color: var(--gold);
+      color: var(--text);
       font-weight: 800;
     }
 
@@ -792,8 +828,8 @@
     }
 
     .msg-user {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #0b0b0b;
+      background: var(--accent);
+      color: var(--accent-contrast);
       font-weight: 700;
       align-self: flex-end;
     }
@@ -809,7 +845,7 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--gold);
+      background: var(--text);
       animation: bounceDot 1.1s infinite ease-in-out;
     }
 
@@ -840,7 +876,8 @@
     }
 
     .quick-chip:hover {
-      border-color: var(--gold);
+      background: var(--accent);
+      color: var(--accent-contrast);
     }
 
     .ai-input-row {
@@ -887,7 +924,7 @@
 
     .modal-top h3 {
       font-size: 1.1rem;
-      color: var(--gold);
+      color: var(--text);
       font-weight: 800;
     }
 
@@ -941,14 +978,14 @@
     }
 
     .opt-btn.selected {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #0b0b0b;
-      border-color: transparent;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
     }
 
     .mandatory-alert {
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--gold);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
       margin: 12px 0;
@@ -956,7 +993,7 @@
     }
 
     .mandatory-alert strong {
-      color: var(--gold);
+      color: var(--text);
       display: block;
       margin-bottom: 4px;
     }
@@ -987,6 +1024,7 @@
       gap: 6px;
       align-items: center;
       margin-top: 8px;
+      flex-wrap: wrap;
     }
 
     .detail-box {
@@ -1030,8 +1068,7 @@
     }
 
     .thumb-item.active {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.28);
+      border-color: var(--accent);
     }
 
     .thumb-item img {
@@ -1059,12 +1096,11 @@
       background: var(--bg);
       color: var(--text);
       text-decoration: none;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      transition: transform 0.18s ease, background 0.18s ease;
     }
 
     .social-card-link:hover {
       transform: translateY(-2px);
-      border-color: var(--gold);
       background: var(--surface-2);
     }
 
@@ -1087,8 +1123,8 @@
     }
 
     .social-ig {
-      background: rgba(212, 175, 55, 0.14);
-      color: var(--gold-light);
+      background: var(--surface-2);
+      color: var(--text);
       border: 1px solid var(--border);
     }
 
@@ -1102,8 +1138,8 @@
       bottom: 8px;
       inset-inline-end: 8px;
       background: rgba(10, 10, 10, 0.86);
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 999px;
       padding: 3px 10px;
       font-size: 0.74rem;
@@ -1180,7 +1216,7 @@
       <img src="noon.jpg?v=20261213_5" alt="NOON ZOE Logo" class="splash-logo-frameless" onerror="this.parentElement.style.display='none'">
     </div>
     <div class="splash-title">NOON ZOE</div>
-    <p class="splash-sub">أهلاً بك في NOON ZOE — أناقة، اختيارات مدروسة، واختيارك بيصلك وين ما كنت بسوريا</p>
+    <p class="splash-sub">أهلاً بك في NOON ZOE — أناقة، اختيارات مدروسة، وتوصيل دمشق والأرياف وشحن للمحافظات</p>
     <div class="loader-bar">
       <div class="loader-fill"></div>
     </div>
@@ -1195,7 +1231,7 @@
         </div>
         <div>
           <span class="brand-name">NOON ZOE</span>
-          <span class="brand-tag">ألبسة مختارة بعناية — سوريا</span>
+          <span class="brand-tag">تشكيلات مختارة — سوريا</span>
         </div>
       </div>
 
@@ -1215,7 +1251,7 @@
         </div>
         <div class="menu-tabs-grid">
           <button class="menu-tab active" data-view="homeView" id="tabHome">🏠 الرئيسية</button>
-          <button class="menu-tab" data-view="productsView" id="tabProducts">👔 الألبسة</button>
+          <button class="menu-tab" data-view="productsView" id="tabProducts">🛍️ المنتجات</button>
           <button class="menu-tab" data-view="aiView" id="tabAi">✨ المساعد الذكي</button>
         </div>
       </div>
@@ -1232,38 +1268,38 @@
         </div>
         <h1>NOON ZOE — أناقة واختيارات مدروسة</h1>
         <p>
-          متجر متخصص بالألبسة العصرية والكلاسيكية في سوريا. ننتقي قطعنا من أجود الأنواع والأقمشة بعناية فائقة لتمنحك إطلالة متكاملة، راحة في اللبس، وثباتاً يدوم.
+          متجر متخصص بتشكيلات مختارة بعناية للنساء والرجال، مع أقسام متنوعة تشمل الألبسة، الإكسسوارات، الحقائب، الأحذية، والمكياج.
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-          <button class="btn btn-gold" id="heroBrowseBtn">👔 تصفّح الألبسة الآن</button>
+          <button class="btn btn-primary-bw" id="heroBrowseBtn">🛍️ تصفّح المنتجات الآن</button>
           <button class="btn btn-outline" id="heroAiBtn">✨ اسأل المساعد الذكي</button>
         </div>
       </div>
 
       <div class="info-badges">
         <div class="info-box">
-          <h3>🇸🇾 مركزنا في سوريا وشحن لكافة المحافظات</h3>
+          <h3>🚚 توصيل دمشق والأرياف وشحن للمحافظات</h3>
           <p>
-            ملاحظة هامة: مركزنا الرئيسي في سوريا، ويتوفر شحن وتوصيل لجميع المحافظات السورية أينما كنت.
+            توصيل دمشق والأرياف، وشحن للمحافظات السورية كافة أينما كنت.
           </p>
         </div>
 
         <div class="info-box">
-          <h3>🧵 أجود أنواع الألبسة</h3>
+          <h3>✨ اختيارات مدروسة وأقسام متكاملة</h3>
           <p>
-            نركز على خامات مريحة ومتينة وتصاميم مدروسة تناسب الذوق الرفيع في مختلف الفصول والمناسبات.
+            قسم نسواني يضم Nails، Bags، Accessories، Dresses، Shoes، Heels، Caps، Makeup، Matching sets، وقسم رجالي يضم ساعات، طواقي، جزادين، بالإضافة إلى متنوعات.
           </p>
         </div>
 
         <div class="info-box">
           <h3>📦 طلب سريع عبر واتساب</h3>
           <p>
-            اختر القسم (رجالي أو نسواني)، حدد اللون والمقاس والصور، وأرسل طلبك مباشرة إلى الرقم 0962564221.
+            اختر القسم والفئة الفرعية، حدد اللون والمقاس، وأرسل طلبك مباشرة إلى الرقم 0962564221.
           </p>
         </div>
       </div>
 
-      <h2 class="section-heading">أقسام الألبسة</h2>
+      <h2 class="section-heading">الأقسام الرئيسية</h2>
       <div class="home-cats-grid" id="homeCatsGrid"></div>
     </section>
 
@@ -1271,12 +1307,18 @@
     <section id="productsView" class="view-section">
       <div class="controls-bar">
         <div class="search-row-wrap">
-          <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن قطعة ملابس، لون، مقاس، أو خامة..." />
+          <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن منتج، قسم، لون، مقاس، أو وصف..." />
           <button type="button" class="currency-toggle-btn" id="productsCurrencyBtn" title="تبديل العملة">
             <span id="productsCurrencyText">$ / ل.س</span>
           </button>
         </div>
+
         <div class="categories-list" id="categoriesBar"></div>
+
+        <div class="subcategories-wrap" id="subcategoriesWrap">
+          <div class="subcategories-label" id="subcategoriesLabel">الأقسام الفرعية:</div>
+          <div class="subcategories-list" id="subcategoriesBar"></div>
+        </div>
       </div>
 
       <div class="products-grid" id="productsGrid"></div>
@@ -1287,7 +1329,7 @@
       <div class="ai-section">
         <div class="ai-header">
           <h2>✨ مساعد NOON ZOE الذكي</h2>
-          <p style="font-size: 0.85rem; color: var(--muted);">يساعدك في اختيار الألبسة الرجالية أو النسائية حسب ميزانيتك، المقاس، أو اللون.</p>
+          <p style="font-size: 0.85rem; color: var(--muted);">يساعدك في استكشاف أقسام النساء والرجال والمتنوعات، حسب ميزانيتك، اللون، أو المقاس.</p>
         </div>
 
         <div class="quick-prompts" id="quickPromptsBar"></div>
@@ -1295,8 +1337,8 @@
         <div class="ai-chat-box" id="aiChatBox"></div>
 
         <div class="ai-input-row">
-          <input type="text" id="aiInput" class="form-control" placeholder="اسأل عن قسم رجالي أو نسواني، ميزانيتك، مقاس، أو الشحن في سوريا..." />
-          <button class="btn btn-gold" id="aiSendBtn">إرسال</button>
+          <input type="text" id="aiInput" class="form-control" placeholder="اسأل عن قسم نسواني، قسم رجالي، متنوعات، ميزانيتك، أو التوصيل والشحن..." />
+          <button class="btn btn-primary-bw" id="aiSendBtn">إرسال</button>
         </div>
       </div>
     </section>
@@ -1307,7 +1349,7 @@
   <div class="modal-backdrop" id="orderModal">
     <div class="modal-card">
       <div class="modal-top">
-        <h3 id="modalProductTitle">تفاصيل القطعة</h3>
+        <h3 id="modalProductTitle">تفاصيل المنتج</h3>
         <button class="close-btn" id="closeOrderModal">✕</button>
       </div>
       <div id="modalProductBody"></div>
@@ -1328,7 +1370,7 @@
             <strong>عملة عرض الأسعار</strong>
             <div style="font-size:0.8rem; color:var(--muted);" id="currentCurrencyDesc">الحالية: دولار أمريكي ($)</div>
           </div>
-          <button type="button" class="btn btn-gold" id="settingsCurrencyBtn">تبديل إلى ل.س</button>
+          <button type="button" class="btn btn-primary-bw" id="settingsCurrencyBtn">تبديل إلى ل.س</button>
         </div>
 
         <div style="padding: 9px 0; border-bottom: 1px solid var(--border);">
@@ -1336,7 +1378,7 @@
           <div style="font-size:0.78rem; color:var(--muted);">يتحدث سعر كل المنتجات والبطاقات والطلبات لحظياً بمجرد التغيير</div>
           <div class="rate-input-row">
             <input type="number" step="0.01" min="1" id="usdToSypInput" class="form-control" style="max-width:150px;" />
-            <button type="button" class="btn btn-gold" id="saveRateBtn">تطبيق فوراً</button>
+            <button type="button" class="btn btn-primary-bw" id="saveRateBtn">تطبيق فوراً</button>
             <button type="button" class="btn btn-outline" id="resetRateBtn">افتراضي (156)</button>
           </div>
         </div>
@@ -1354,14 +1396,14 @@
             <strong>مشاركة المتجر</strong>
             <div style="font-size:0.8rem; color:var(--muted);">إرسال أو نسخ رابط متجر NOON ZOE</div>
           </div>
-          <button class="btn btn-gold" id="shareSiteBtn">مشاركة</button>
+          <button class="btn btn-primary-bw" id="shareSiteBtn">مشاركة</button>
         </div>
       </div>
 
       <div class="mandatory-alert" style="margin-top:0;">
         <strong>معلومات المتجر والتوصيل</strong>
-        <div style="font-size:0.84rem;">• المركز في سوريا مع شحن لكافة المحافظات السورية</div>
-        <div style="font-size:0.84rem;">• المتجر مخصص للألبسة (قسم رجالي وقسم نسواني) من أجود الأنواع</div>
+        <div style="font-size:0.84rem;">• توصيل دمشق والأرياف، وشحن للمحافظات</div>
+        <div style="font-size:0.84rem;">• الأقسام: قسم نسواني، قسم رجالي، ومتنوعات</div>
         <div style="font-size:0.84rem;">• رقم استلام الطلبات: 0962564221</div>
       </div>
     </div>
@@ -1375,7 +1417,7 @@
         <button class="close-btn" id="closeSocialModal">✕</button>
       </div>
       <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
-        تابع حسابنا الرسمي للاطلاع على أحدث تشكيلات الألبسة الرجالية والنسائية:
+        تابع حسابنا الرسمي للاطلاع على أحدث التشكيلات:
       </p>
       <div class="social-links-grid">
         <a href="https://www.instagram.com/noon_zoe?avpt=MTZ6ajZjZjVoazl2aA==" target="_blank" rel="noopener noreferrer" class="social-card-link">
@@ -1383,10 +1425,10 @@
             <div class="social-icon-badge social-ig">📸</div>
             <div>
               <strong style="display:block; font-size:0.96rem;">إنستغرام — Instagram</strong>
-              <span style="font-size:0.78rem; color:var(--muted);">@noon_zoe — تشكيلات الألبسة والعروض</span>
+              <span style="font-size:0.78rem; color:var(--muted);">@noon_zoe — أحدث المنتجات والعروض</span>
             </div>
           </div>
-          <span class="btn btn-gold" style="padding:5px 11px; font-size:0.78rem;">زيارة ↗</span>
+          <span class="btn btn-primary-bw" style="padding:5px 11px; font-size:0.78rem;">زيارة ↗</span>
         </a>
       </div>
     </div>
@@ -1396,7 +1438,7 @@
   <div class="lightbox-backdrop" id="imageZoomLightbox">
     <div class="lightbox-toolbar">
       <div class="lightbox-controls">
-        <button type="button" class="btn btn-gold" id="zoomInBtn">🔍+ تكبير</button>
+        <button type="button" class="btn btn-primary-bw" id="zoomInBtn">🔍+ تكبير</button>
         <button type="button" class="btn btn-outline" id="zoomOutBtn">🔍- تصغير</button>
         <button type="button" class="btn btn-outline" id="zoomResetBtn">↺ حجم طبيعي</button>
       </div>
@@ -1431,6 +1473,7 @@
     const CURRENCY_KEY = "noon_zoe_currency";
     const RATE_KEY = "noon_zoe_usd_to_syp";
     const LOGO_SRC = "noon.jpg?v=20261213_5";
+    const DELIVERY_NOTE = "توصيل دمشق والأرياف، وشحن للمحافظات";
 
     let currentCurrency = localStorage.getItem(CURRENCY_KEY) === "SYP" ? "SYP" : "USD";
     let usdToSypRate = (() => {
@@ -1438,15 +1481,47 @@
       return (!isNaN(saved) && saved > 0) ? saved : DEFAULT_USD_TO_SYP;
     })();
 
-    const CATEGORIES = [
+    const MAIN_CATEGORIES = [
       "الكل",
+      "قسم نسواني",
       "قسم رجالي",
-      "قسم نسواني"
+      "متنوعات"
+    ];
+
+    const SUBCATEGORIES_BY_MAIN = {
+      "قسم نسواني": [
+        "Nails",
+        "Bags",
+        "Accessories",
+        "Dresses",
+        "Shoes",
+        "Heels",
+        "Caps",
+        "Makeup",
+        "Matching sets"
+      ],
+      "قسم رجالي": [
+        "ساعات",
+        "طواقي",
+        "جزادين"
+      ]
+    };
+
+    const ALL_SUBCATEGORIES = [
+      ...SUBCATEGORIES_BY_MAIN["قسم نسواني"],
+      ...SUBCATEGORIES_BY_MAIN["قسم رجالي"]
     ];
 
     const CAT_ICONS = {
+      "قسم نسواني": "👗",
       "قسم رجالي": "👔",
-      "قسم نسواني": "👗"
+      "متنوعات": "✨"
+    };
+
+    const CAT_SUB_PREVIEW = {
+      "قسم نسواني": "Nails • Bags • Accessories • Dresses • Shoes • Heels • Caps • Makeup • Matching sets",
+      "قسم رجالي": "ساعات • طواقي • جزادين",
+      "متنوعات": "قطع متنوعة مختارة"
     };
 
     document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
@@ -1473,13 +1548,43 @@
       return [LOGO_SRC];
     }
 
-    const PRODUCTS_CACHE_KEY = "noon_zoe_products_light_v1";
+    function inferMainCategory(rawCat, rawSubCat) {
+      const cat = (rawCat || "").trim();
+      const sub = (rawSubCat || "").trim();
+      if (MAIN_CATEGORIES.includes(cat)) return cat;
+      if (SUBCATEGORIES_BY_MAIN["قسم نسواني"].some(s => s.toLowerCase() === cat.toLowerCase() || s.toLowerCase() === sub.toLowerCase())) {
+        return "قسم نسواني";
+      }
+      if (SUBCATEGORIES_BY_MAIN["قسم رجالي"].some(s => s === cat || s === sub)) {
+        return "قسم رجالي";
+      }
+      if (cat.includes("نسائ") || cat.includes("نساء")) return "قسم نسواني";
+      if (cat.includes("رجال")) return "قسم رجالي";
+      return "متنوعات";
+    }
+
+    function inferSubCategory(rawCat, rawSubCat) {
+      const cat = (rawCat || "").trim();
+      const sub = (rawSubCat || "").trim();
+      if (sub) return sub;
+      const matched = ALL_SUBCATEGORIES.find(s => s.toLowerCase() === cat.toLowerCase());
+      return matched || "";
+    }
+
+    function formatCategoryLabel(product) {
+      const mainCat = inferMainCategory(product.category, product.subCategory);
+      const subCat = inferSubCategory(product.category, product.subCategory);
+      return subCat ? `${mainCat} — ${subCat}` : mainCat;
+    }
+
+    const PRODUCTS_CACHE_KEY = "noon_zoe_products_bw_v1";
     function sanitizeProductForCache(p) {
       const imgs = getProductImages(p);
       return {
         id: p.id,
         name: p.name || "",
-        category: p.category || "قسم رجالي",
+        category: inferMainCategory(p.category, p.subCategory),
+        subCategory: inferSubCategory(p.category, p.subCategory),
         price: Number(p.price) || 0,
         images: imgs.length ? imgs : [LOGO_SRC],
         image: imgs[0] || LOGO_SRC,
@@ -1509,6 +1614,7 @@
 
     let allProducts = readCachedProducts();
     let selectedCategory = "الكل";
+    let selectedSubCategory = "الكل";
     let searchQuery = "";
     let currentView = "homeView";
     let isHandlingPopState = false;
@@ -1600,13 +1706,28 @@
     function applyUrlNavParams() {
       const params = new URLSearchParams(window.location.search);
       const catParam = params.get("category");
+      const subParam = params.get("sub");
       const viewParam = params.get("view");
-      if (catParam && CATEGORIES.includes(catParam)) {
+
+      if (catParam && MAIN_CATEGORIES.includes(catParam)) {
         selectedCategory = catParam;
-        renderCategories();
-        renderProducts();
+        selectedSubCategory = "الكل";
+      } else if (catParam) {
+        const matchedMain = inferMainCategory(catParam, "");
+        const matchedSub = inferSubCategory(catParam, "");
+        selectedCategory = matchedMain;
+        selectedSubCategory = matchedSub || "الكل";
       }
-      if (viewParam === "products" || catParam) {
+
+      if (subParam) {
+        selectedSubCategory = subParam;
+      }
+
+      renderCategories();
+      renderSubCategories();
+      renderProducts();
+
+      if (viewParam === "products" || catParam || subParam) {
         applyViewState("productsView");
         try {
           history.replaceState({ kind: "view", view: "homeView" }, "", window.location.href);
@@ -1717,6 +1838,7 @@
       syncCurrencyUI();
       renderHomeCategories();
       renderCategories();
+      renderSubCategories();
       renderProducts();
       renderQuickPrompts();
       resetWelcomeMessage();
@@ -1796,20 +1918,26 @@
     });
 
     const categoriesBar = document.getElementById("categoriesBar");
+    const subcategoriesWrap = document.getElementById("subcategoriesWrap");
+    const subcategoriesLabel = document.getElementById("subcategoriesLabel");
+    const subcategoriesBar = document.getElementById("subcategoriesBar");
     const homeCatsGrid = document.getElementById("homeCatsGrid");
 
     function renderHomeCategories() {
       homeCatsGrid.innerHTML = "";
-      CATEGORIES.filter(c => c !== "الكل").forEach(cat => {
+      MAIN_CATEGORIES.filter(c => c !== "الكل").forEach(cat => {
         const card = document.createElement("div");
         card.className = "home-cat-card";
         card.innerHTML = `
-          <span class="home-cat-icon">${CAT_ICONS[cat] || "👔"}</span>
+          <span class="home-cat-icon">${CAT_ICONS[cat] || "🛍️"}</span>
           <div class="home-cat-name">${cat}</div>
+          <div class="home-cat-sub">${CAT_SUB_PREVIEW[cat] || ""}</div>
         `;
         card.addEventListener("click", () => {
           selectedCategory = cat;
+          selectedSubCategory = "الكل";
           renderCategories();
+          renderSubCategories();
           renderProducts();
           switchView("productsView", true);
         });
@@ -1819,16 +1947,55 @@
 
     function renderCategories() {
       categoriesBar.innerHTML = "";
-      CATEGORIES.forEach(cat => {
+      MAIN_CATEGORIES.forEach(cat => {
         const btn = document.createElement("button");
         btn.className = `cat-pill ${selectedCategory === cat ? "active" : ""}`;
         btn.textContent = cat;
         btn.addEventListener("click", () => {
           selectedCategory = cat;
+          selectedSubCategory = "الكل";
           renderCategories();
+          renderSubCategories();
           renderProducts();
         });
         categoriesBar.appendChild(btn);
+      });
+    }
+
+    function renderSubCategories() {
+      const subs = SUBCATEGORIES_BY_MAIN[selectedCategory];
+      if (!subs || !subs.length) {
+        subcategoriesWrap.classList.remove("visible");
+        subcategoriesBar.innerHTML = "";
+        return;
+      }
+
+      subcategoriesWrap.classList.add("visible");
+      subcategoriesLabel.textContent = `أقسام ${selectedCategory}:`;
+      subcategoriesBar.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = `subcat-pill ${selectedSubCategory === "الكل" ? "active" : ""}`;
+      allBtn.textContent = "الكل";
+      allBtn.addEventListener("click", () => {
+        selectedSubCategory = "الكل";
+        renderSubCategories();
+        renderProducts();
+      });
+      subcategoriesBar.appendChild(allBtn);
+
+      subs.forEach(sub => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `subcat-pill ${selectedSubCategory === sub ? "active" : ""}`;
+        btn.textContent = sub;
+        btn.addEventListener("click", () => {
+          selectedSubCategory = sub;
+          renderSubCategories();
+          renderProducts();
+        });
+        subcategoriesBar.appendChild(btn);
       });
     }
 
@@ -1860,14 +2027,17 @@
 
     function renderProducts() {
       const filtered = allProducts.filter(p => {
-        const matchCat = selectedCategory === "الكل" || p.category === selectedCategory;
-        const haystack = `${p.name || ""} ${p.category || ""} ${p.description || ""} ${(p.colors || []).join(" ")} ${(p.sizes || []).join(" ")}`.toLowerCase();
+        const pMain = inferMainCategory(p.category, p.subCategory);
+        const pSub = inferSubCategory(p.category, p.subCategory);
+        const matchCat = selectedCategory === "الكل" || pMain === selectedCategory;
+        const matchSub = selectedSubCategory === "الكل" || pSub.toLowerCase() === selectedSubCategory.toLowerCase();
+        const haystack = `${p.name || ""} ${pMain} ${pSub} ${p.description || ""} ${(p.colors || []).join(" ")} ${(p.sizes || []).join(" ")}`.toLowerCase();
         const matchSearch = !searchQuery || haystack.includes(searchQuery);
-        return matchCat && matchSearch;
+        return matchCat && matchSub && matchSearch;
       });
 
       if (!filtered.length) {
-        productsGrid.innerHTML = `<div class="empty-state">لا توجد قطع ألبسة مضافة في هذا القسم حالياً.</div>`;
+        productsGrid.innerHTML = `<div class="empty-state">لا توجد منتجات مضافة في هذا القسم حالياً.</div>`;
         return;
       }
 
@@ -1877,6 +2047,7 @@
         card.className = "product-card";
         const imgs = getProductImages(product);
         const firstImg = imgs[0] || LOGO_SRC;
+        const catDisplay = formatCategoryLabel(product);
 
         card.innerHTML = `
           <div>
@@ -1885,13 +2056,13 @@
               <img alt="${product.name}" class="product-img" loading="lazy" decoding="async">
             </div>
             <div class="product-body">
-              <span class="product-cat">${product.category}</span>
+              <span class="product-cat">${catDisplay}</span>
               <h3 class="product-title">${product.name}</h3>
               <div class="product-price">${formatPrice(product.price)}</div>
             </div>
           </div>
           <div class="product-actions">
-            <button type="button" class="btn btn-gold" data-order-id="${product.id}">اطلب الآن</button>
+            <button type="button" class="btn btn-primary-bw" data-order-id="${product.id}">اطلب الآن</button>
           </div>
         `;
 
@@ -2001,29 +2172,30 @@
       const sizes = (product.sizes && product.sizes.length) ? product.sizes.join("، ") : "غير محدد";
       const detailsText = product.description && product.description.trim()
         ? product.description.trim()
-        : "ألبسة مختارة بعناية من أجود الخامات.";
+        : "اختيارات مدروسة من متجر NOON ZOE.";
       const imgs = getProductImages(product);
+      const catLabel = formatCategoryLabel(product);
 
       modalProductBody.innerHTML = `
         ${buildGalleryHtml(imgs, "detailsGalleryBox", "detailsThumbs", product.name)}
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <div style="font-size:1.08rem; font-weight:800; color:var(--gold);">السعر: ${formatPrice(product.price)}</div>
+          <div style="font-size:1.08rem; font-weight:800; color:var(--text);">السعر: ${formatPrice(product.price)}</div>
           <button type="button" class="currency-toggle-btn" id="modalCurrencyToggle">💱 تبديل العملة</button>
         </div>
 
         <div class="detail-box">
-          <strong style="color:var(--gold); display:block; margin-bottom:4px;">التفاصيل والخامة:</strong>
+          <strong style="color:var(--text); display:block; margin-bottom:4px;">التفاصيل والمواصفات:</strong>
           ${detailsText}
         </div>
 
         <div style="font-size:0.86rem; color:var(--muted); margin-bottom:14px; display:flex; flex-direction:column; gap:4px;">
-          <div>• القسم: <strong style="color:var(--text);">${product.category}</strong></div>
+          <div>• القسم: <strong style="color:var(--text);">${catLabel}</strong></div>
           <div>• الألوان المتوفرة: <strong style="color:var(--text);">${colors}</strong></div>
           <div>• المقاسات: <strong style="color:var(--text);">${sizes}</strong></div>
-          <div>• التوصيل: <strong style="color:var(--text);">شحن لكافة المحافظات في سوريا</strong></div>
+          <div>• التوصيل والشحن: <strong style="color:var(--text);">${DELIVERY_NOTE}</strong></div>
         </div>
 
-        <button type="button" class="btn btn-gold" style="width:100%;" id="detailsOrderNowBtn">اطلب الآن</button>
+        <button type="button" class="btn btn-primary-bw" style="width:100%;" id="detailsOrderNowBtn">اطلب الآن</button>
       `;
 
       bindGalleryEvents(modalProductBody, imgs, "detailsGalleryBox", "detailsThumbs", product.name);
@@ -2048,12 +2220,13 @@
       let chosenColor = "";
       let chosenSize = sizes.length === 1 ? sizes[0] : "";
       const imgs = getProductImages(product);
+      const catLabel = formatCategoryLabel(product);
 
       modalProductBody.innerHTML = `
         ${buildGalleryHtml(imgs, "orderGalleryBox", "orderThumbs", product.name)}
         <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">${product.description || ""}</p>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-          <div style="font-size:1.05rem; font-weight:800; color:var(--gold);">السعر: ${formatPrice(product.price)}</div>
+          <div style="font-size:1.05rem; font-weight:800; color:var(--text);">السعر: ${formatPrice(product.price)}</div>
           <button type="button" class="currency-toggle-btn" id="orderCurrencyToggle">💱 تبديل العملة</button>
         </div>
 
@@ -2084,12 +2257,12 @@
         </div>
 
         <div class="mandatory-alert">
-          <strong>🇸🇾 تنويه التوصيل في سوريا</strong>
-          <span>المركز في سوريا — يوجد شحن وتوصيل لجميع المحافظات السورية. سيتم إرسال طلبك مباشرة إلى الرقم 0962564221.</span>
+          <strong>🚚 تنويه التوصيل والشحن</strong>
+          <span>${DELIVERY_NOTE}. سيتم إرسال طلبك مباشرة إلى الرقم 0962564221.</span>
         </div>
 
         <p id="orderError" style="color:var(--danger); font-size:0.84rem; margin-bottom:8px;"></p>
-        <button type="button" class="btn btn-gold" style="width:100%;" id="confirmOrderBtn">تأكيد وإرسال الطلب عبر واتساب</button>
+        <button type="button" class="btn btn-primary-bw" style="width:100%;" id="confirmOrderBtn">تأكيد وإرسال الطلب عبر واتساب</button>
       `;
 
       bindGalleryEvents(modalProductBody, imgs, "orderGalleryBox", "orderThumbs", product.name);
@@ -2131,14 +2304,14 @@
 
         errEl.textContent = "";
         const msg =
-`مرحباً NOON ZOE، أود طلب قطعة ألبسة:
+`مرحباً NOON ZOE، أود طلب منتج:
 • المنتج: ${product.name}
-• القسم: ${product.category}
+• القسم: ${catLabel}
 • السعر: ${formatPrice(product.price)}
 • اللون: ${chosenColor}${chosenSize ? `\n• المقاس: ${chosenSize}` : ""}
 • الاسم: ${name}
 • المحافظة والعنوان والتواصل: ${info}
-• المركز في سوريا — شحن لكافة المحافظات`;
+• ${DELIVERY_NOTE}`;
 
         const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
         window.open(url, "_blank");
@@ -2156,16 +2329,16 @@
 
     function resetWelcomeMessage() {
       if (aiChatBox && aiChatBox.children.length === 0) {
-        appendChatMsg("أهلاً بك في NOON ZOE! 👋\nأنا مساعدك الذكي للألبسة؛ بقدر أساعدك تختار من القسم الرجالي أو النسواني حسب ميزانيتك بالدولار أو الليرة السورية، أو أجاوبك عن الشحن لكل المحافظات في سوريا.", "bot");
+        appendChatMsg("أهلاً بك في NOON ZOE! 👋\nأنا مساعدك الذكي؛ بقدر أساعدك تختار من القسم النسواني أو القسم الرجالي أو المتنوعات حسب ميزانيتك، أو أجاوبك عن توصيل دمشق والأرياف وشحن المحافظات.", "bot");
       }
     }
 
     function renderQuickPrompts() {
       const prompts = [
-        { label: "👔 قسم رجالي", q: "شو في قطع بالقسم الرجالي؟" },
         { label: "👗 قسم نسواني", q: "شو في قطع بالقسم النسواني؟" },
-        { label: "🇸🇾 الشحن في سوريا", q: "وين المركز وهل في شحن لكل المحافظات؟" },
-        { label: "🏷️ أرخص القطع", q: "شو أرخص الألبسة المتوفرة؟" }
+        { label: "👔 قسم رجالي", q: "شو في قطع بالقسم الرجالي؟" },
+        { label: "🚚 التوصيل والشحن", q: "كيف التوصيل والشحن للمحافظات؟" },
+        { label: "🏷️ أرخص القطع", q: "شو أرخص المنتجات المتوفرة؟" }
       ];
       quickPromptsBar.innerHTML = "";
       prompts.forEach(item => {
@@ -2209,20 +2382,22 @@
       const raw = userText.trim();
       const q = normalizeDigits(raw).toLowerCase();
 
-      if (q.includes("سوريا") || q.includes("محافظ") || q.includes("شحن") || q.includes("توصيل") || q.includes("مركز")) {
-        return `المركز الرئيسي لمتجر NOON ZOE في سوريا 🇸🇾، ويتوفر شحن وتوصيل لجميع المحافظات السورية.\nعند الطلب يتم إرسال التفاصيل مباشرة إلى الرقم 0962564221.`;
+      if (q.includes("سوريا") || q.includes("محافظ") || q.includes("شحن") || q.includes("توصيل") || q.includes("دمشق") || q.includes("ارياف") || q.includes("أرياف")) {
+        return `${DELIVERY_NOTE}.\nعند الطلب يتم إرسال التفاصيل مباشرة إلى الرقم 0962564221.`;
       }
 
-      if (q.includes("رجالي") || q.includes("شبابي") || q.includes("رجال")) {
-        const menItems = allProducts.filter(p => p.category === "قسم رجالي");
-        if (!menItems.length) return "لا توجد قطع مضافة حالياً في القسم الرجالي.";
-        return "القطع المتوفرة في القسم الرجالي:\n\n" + menItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} — ${formatPrice(p.price)}`).join("\n");
+      if (q.includes("نسواني") || q.includes("نساء") || q.includes("صبايا") || q.includes("nails") || q.includes("bags") || q.includes("accessories") || q.includes("dresses") || q.includes("shoes") || q.includes("heels") || q.includes("caps") || q.includes("makeup") || q.includes("matching")) {
+        const womenItems = allProducts.filter(p => inferMainCategory(p.category, p.subCategory) === "قسم نسواني");
+        const subList = SUBCATEGORIES_BY_MAIN["قسم نسواني"].join("، ");
+        if (!womenItems.length) return `القسم النسواني يضم: ${subList}.\nلا توجد منتجات مضافة حالياً ضمن هذا القسم.`;
+        return `القسم النسواني يضم (${subList}):\n\n` + womenItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
       }
 
-      if (q.includes("نسواني") || q.includes("صبايا") || q.includes("نساء")) {
-        const womenItems = allProducts.filter(p => p.category === "قسم نسواني");
-        if (!womenItems.length) return "لا توجد قطع مضافة حالياً في القسم النسواني.";
-        return "القطع المتوفرة في القسم النسواني:\n\n" + womenItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} — ${formatPrice(p.price)}`).join("\n");
+      if (q.includes("رجالي") || q.includes("رجال") || q.includes("ساعات") || q.includes("طواقي") || q.includes("جزادين")) {
+        const menItems = allProducts.filter(p => inferMainCategory(p.category, p.subCategory) === "قسم رجالي");
+        const subList = SUBCATEGORIES_BY_MAIN["قسم رجالي"].join("، ");
+        if (!menItems.length) return `القسم الرجالي يضم: ${subList}.\nلا توجد منتجات مضافة حالياً ضمن هذا القسم.`;
+        return `القسم الرجالي يضم (${subList}):\n\n` + menItems.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
       }
 
       const budgetMatch = q.match(/(\d+(?:\.\d+)?)/);
@@ -2231,25 +2406,25 @@
         const isSypQuery = q.includes("ليرة") || q.includes("ل.س") || q.includes("سوري");
         const maxUsdBudget = isSypQuery ? (enteredNum / usdToSypRate) : enteredNum;
         const within = allProducts.filter(p => Number(p.price) <= maxUsdBudget);
-        if (!within.length) return `ما في قطع حالياً ضمن هذه الميزانية.`;
-        return `قطع مناسبة لميزانيتك:\n\n` + within.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${p.category}) — ${formatPrice(p.price)}`).join("\n");
+        if (!within.length) return `ما في منتجات حالياً ضمن هذه الميزانية.`;
+        return `منتجات مناسبة لميزانيتك:\n\n` + within.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
       }
 
       if (q.includes("ارخص") || q.includes("أرخص")) {
         if (!allProducts.length) return "لا توجد منتجات مضافة حالياً.";
         const sorted = [...allProducts].sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
-        return "أرخص القطع المتوفرة حالياً:\n\n" + sorted.slice(0, 4).map((p, i) => `${i + 1}. ${p.name} (${p.category}) — ${formatPrice(p.price)}`).join("\n");
+        return "أرخص المنتجات المتوفرة حالياً:\n\n" + sorted.slice(0, 4).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
       }
 
       const matched = allProducts.filter(p =>
-        `${p.name || ""} ${p.category || ""} ${p.description || ""} ${(p.colors || []).join(" ")} ${(p.sizes || []).join(" ")}`.toLowerCase().includes(q)
+        `${p.name || ""} ${formatCategoryLabel(p)} ${p.description || ""} ${(p.colors || []).join(" ")} ${(p.sizes || []).join(" ")}`.toLowerCase().includes(q)
       );
 
       if (matched.length) {
-        return "إليك القطع المطابقة لبحثك:\n\n" + matched.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${p.category}) — ${formatPrice(p.price)}`).join("\n");
+        return "إليك المنتجات المطابقة لبحثك:\n\n" + matched.slice(0, 5).map((p, i) => `${i + 1}. ${p.name} (${formatCategoryLabel(p)}) — ${formatPrice(p.price)}`).join("\n");
       }
 
-      return `متجر NOON ZOE مختص بالألبسة (قسم رجالي وقسم نسواني) من أجود الأنواع، ومركزه في سوريا مع شحن لكافة المحافظات.\nاكتب "قسم رجالي" أو "قسم نسواني" أو حدد ميزانيتك لأرشّح لك القطع المناسبة.`;
+      return `متجر NOON ZOE يضم القسم النسواني والقسم الرجالي ومتنوعات، مع ${DELIVERY_NOTE}.\nاكتب "قسم نسواني" أو "قسم رجالي" أو حدد ميزانيتك لأرشّح لك المنتجات المناسبة.`;
     }
 
     function handleAISubmit() {
@@ -2266,7 +2441,7 @@
 
     const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
     onSnapshot(q, { includeMetadataChanges: true }, (snapshot) => {
-      allProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      allProducts = snapshot.docs.map(d => sanitizeProductForCache({ id: d.id, ...d.data() }));
       if (!snapshot.metadata.fromCache) {
         writeCachedProducts(allProducts);
       }
