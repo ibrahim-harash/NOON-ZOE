@@ -63,10 +63,10 @@
 
     @keyframes gentleScalePulse {
       0%, 100% {
-        transform: scale(1.16);
+        transform: scale(1.50);
       }
       50% {
-        transform: scale(1.22);
+        transform: scale(1.56);
       }
     }
 
@@ -92,8 +92,8 @@
     }
 
     .splash-logo-wrap {
-      width: 130px;
-      height: 130px;
+      width: 138px;
+      height: 138px;
       border-radius: 50%;
       overflow: hidden;
       display: flex;
@@ -109,7 +109,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transform: scale(1.18);
+      transform: scale(1.52);
       animation: gentleScalePulse 3.2s ease-in-out infinite;
     }
 
@@ -179,8 +179,8 @@
     }
 
     .brand-logo-wrap {
-      width: 46px;
-      height: 46px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
@@ -197,7 +197,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transform: scale(1.18);
+      transform: scale(1.52);
     }
 
     .brand-name {
@@ -256,9 +256,9 @@
     }
 
     .menu-logo-wrap {
-      width: 42px;
-      height: 42px;
-      min-width: 42px;
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
       border-radius: 50%;
       overflow: hidden;
       border: 1.5px solid var(--border);
@@ -275,7 +275,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transform: scale(1.18);
+      transform: scale(1.52);
     }
 
     .menu-tabs-grid {
@@ -395,8 +395,8 @@
     }
 
     .hero-logo-wrap {
-      width: 126px;
-      height: 126px;
+      width: 138px;
+      height: 138px;
       border-radius: 50%;
       overflow: hidden;
       margin-bottom: 12px;
@@ -413,7 +413,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transform: scale(1.18);
+      transform: scale(1.52);
       animation: gentleScalePulse 3.4s ease-in-out infinite;
     }
 
@@ -1248,7 +1248,7 @@
   <!-- Splash Screen -->
   <div id="splash">
     <div class="splash-logo-wrap">
-      <img src="noon.jpg?v=20261213_8" alt="NOON ZOE Logo" class="splash-logo-frameless" onerror="this.parentElement.style.display='none'">
+      <img src="noon.jpg?v=20261214_2" alt="NOON ZOE Logo" class="splash-logo-frameless" onerror="this.parentElement.style.display='none'">
     </div>
     <div class="splash-title">NOON ZOE</div>
     <p class="splash-sub">أهلاً بك في NOON ZOE — أناقة، اختيارات مدروسة، وتوصيل دمشق والأرياف وشحن للمحافظات</p>
@@ -1262,7 +1262,7 @@
     <div class="nav-container">
       <div class="brand" id="brandHomeBtn">
         <div class="brand-logo-wrap">
-          <img src="noon.jpg?v=20261213_8" alt="NOON ZOE" class="brand-logo" onerror="this.parentElement.style.display='none'">
+          <img src="noon.jpg?v=20261214_2" alt="NOON ZOE" class="brand-logo" onerror="this.parentElement.style.display='none'">
         </div>
         <div>
           <span class="brand-name">NOON ZOE</span>
@@ -1282,7 +1282,7 @@
     <nav class="main-menu" aria-label="القائمة الرئيسية">
       <div class="main-menu-inner">
         <div class="menu-logo-wrap" id="menuLogoBtn" title="NOON ZOE">
-          <img src="noon.jpg?v=20261213_8" alt="NOON ZOE Logo" class="menu-logo-sway" onerror="this.parentElement.style.display='none'">
+          <img src="noon.jpg?v=20261214_2" alt="NOON ZOE Logo" class="menu-logo-sway" onerror="this.parentElement.style.display='none'">
         </div>
         <div class="menu-tabs-grid">
           <button class="menu-tab active" data-view="homeView" id="tabHome">🏠 الرئيسية</button>
@@ -1299,7 +1299,7 @@
     <section id="homeView" class="view-section active">
       <div class="hero-card">
         <div class="hero-logo-wrap">
-          <img src="noon.jpg?v=20261213_8" alt="شعار NOON ZOE" class="hero-logo-sway" onerror="this.parentElement.style.display='none'">
+          <img src="noon.jpg?v=20261214_2" alt="شعار NOON ZOE" class="hero-logo-sway" onerror="this.parentElement.style.display='none'">
         </div>
         <h1>NOON ZOE — أناقة واختيارات مدروسة</h1>
         <p>
@@ -1509,7 +1509,7 @@
     const DEFAULT_USD_TO_SYP = 156;
     const CURRENCY_KEY = "noon_zoe_currency";
     const RATE_KEY = "noon_zoe_usd_to_syp";
-    const LOGO_SRC = "noon.jpg?v=20261213_8";
+    const LOGO_SRC = "noon.jpg?v=20261214_2";
     const DELIVERY_NOTE = "توصيل دمشق والأرياف، وشحن للمحافظات السورية كافة";
 
     let currentCurrency = localStorage.getItem(CURRENCY_KEY) === "SYP" ? "SYP" : "USD";
@@ -1638,7 +1638,7 @@
       return [LOGO_SRC];
     }
 
-    const PRODUCTS_CACHE_KEY = "noon_zoe_products_v8";
+    const PRODUCTS_CACHE_KEY = "noon_zoe_products_v10";
     function sanitizeProductForCache(p) {
       const imgs = getProductImages(p);
       return {
