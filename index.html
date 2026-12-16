@@ -1568,17 +1568,26 @@
       const cat = (rawCat || "").trim().toLowerCase();
       const sub = (rawSubCat || "").trim().toLowerCase();
 
-      if (cat.includes("نسائ") || cat.includes("نساء") || cat.includes("women") ||
-          ["nails", "bags", "accessories", "dresses", "shoes", "heels", "makeup", "matching sets", "glasses"].includes(sub)) {
+      if (cat.includes("نسائ") || cat.includes("نساء") || cat.includes("women") || cat === "نسواني") {
         return "نسواني";
       }
-      if (cat.includes("رجال") || cat.includes("men") || cat.includes("جيم") || cat.includes("gym") ||
-          ["watches", "wallets", "gym wear", "t-shirts", "ساعات", "طواقي", "جزادين"].includes(sub)) {
+      if (cat.includes("رجال") || cat.includes("men") || cat === "رجالي") {
         return "رجالي";
       }
-      if (SECTION_GROUPS.some(g => g.key === rawCat)) {
-        return rawCat;
+      if (cat.includes("متنوع") || cat.includes("misc") || cat === "متنوعات") {
+        return "متنوعات";
       }
+
+      if (["nails", "bags", "accessories", "dresses", "shoes", "heels", "makeup", "matching sets", "glasses"].includes(sub)) {
+        return "نسواني";
+      }
+      if (["watches", "wallets", "hoodies", "t-shirts", "ساعات", "طواقي", "جزادين"].includes(sub)) {
+        return "رجالي";
+      }
+      if (cat.includes("جيم") || cat.includes("gym") || sub === "gym wear") {
+        return "رجالي";
+      }
+
       return "متنوعات";
     }
 
@@ -1638,7 +1647,7 @@
       return [LOGO_SRC];
     }
 
-    const PRODUCTS_CACHE_KEY = "noon_zoe_products_v10";
+    const PRODUCTS_CACHE_KEY = "noon_zoe_products_v11";
     function sanitizeProductForCache(p) {
       const imgs = getProductImages(p);
       return {
